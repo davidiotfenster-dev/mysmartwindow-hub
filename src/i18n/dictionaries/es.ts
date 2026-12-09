@@ -76,6 +76,8 @@ const es = {
     blindStop: 'Parar la persiana',
     blindDown: 'Bajar la persiana',
     blindToggle: 'Pulsar: subir o bajar la persiana',
+    ledToggle: 'Encender o apagar el led del Pulsar',
+    lockToggle: 'Bloquear o desbloquear el botón físico',
   },
 
   pillars: {
