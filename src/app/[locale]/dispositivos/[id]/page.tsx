@@ -9,7 +9,9 @@ import { Badge, ButtonLink, Section, SectionHeading } from '@/components/ui/prim
 import { DeviceGallery } from '@/components/devices/DeviceGallery'
 import { ResourceRail } from '@/components/resources/ResourceRail'
 import { resourceTypeMeta } from '@/data/taxonomy'
-import { CMS_ENABLED, getCategoryMap, getDeviceMap, getDevices, getResources } from '@/lib/content'
+import { NewsCard } from '@/components/news/NewsCard'
+import { CMS_ENABLED, getCategoryMap, getDeviceMap, getDevices, getNews, getResources } from '@/lib/content'
+import { newsForDevice } from '@/lib/related-news'
 import { getDictionary } from '@/i18n'
 import { fill } from '@/lib/utils'
 import { locales, localeMeta, type Locale } from '@/i18n/config'
@@ -84,13 +86,14 @@ export default async function DevicePage({
   params: Promise<{ locale: Locale; id: string }>
 }) {
   const { locale, id } = await params
-  const [devices, deviceMap, resources, dict, videoMap, categoryMap] = await Promise.all([
+  const [devices, deviceMap, resources, dict, videoMap, categoryMap, news] = await Promise.all([
     getDevices(),
     getDeviceMap(),
     getResources(),
     getDictionary(locale),
     getVideoMap(),
     getCategoryMap(),
+    getNews(),
   ])
   const device = devices.find((d) => d.id === id)
   if (!device) notFound()
@@ -116,6 +119,9 @@ export default async function DevicePage({
   )
 
   const others = devices.filter((d) => d.id !== device.id).slice(0, 4)
+
+  // Artículos del blog que hablan de este dispositivo (ver lib/related-news)
+  const relatedNews = newsForDevice(news, device)
 
   const crumbs = [
     { name: dict.nav.home, path: `/${locale}` },
@@ -319,6 +325,27 @@ export default async function DevicePage({
             </Section>
           ) : null
         )
+      )}
+
+      {/* ---------- Noticias del blog sobre este dispositivo ---------- */}
+      {relatedNews.length > 0 && (
+        <Section className="border-t border-line">
+          <SectionHeading
+            eyebrow={dict.news.fromBlog}
+            title={fill(dict.news.aboutDevice, { name: device.name })}
+            action={
+              <ButtonLink href={routes.noticias(locale)} variant="outline" size="sm">
+                {dict.common.viewAll}
+                <ArrowUpRight className="h-3.5 w-3.5" />
+              </ButtonLink>
+            }
+          />
+          <div className="mt-8 grid gap-5 md:grid-cols-3">
+            {relatedNews.map((post) => (
+              <NewsCard key={post.slug} post={post} locale={locale} dict={dict} />
+            ))}
+          </div>
+        </Section>
       )}
 
       {/* ---------- Otros dispositivos ---------- */}

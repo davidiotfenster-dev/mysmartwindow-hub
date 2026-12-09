@@ -205,6 +205,8 @@ const en: Dictionary = {
     readArticle: 'Read the article',
     minRead: 'min read',
     related: 'Keep reading',
+    aboutDevice: 'News about the {name}',
+    fromBlog: 'From the blog',
     empty: 'No news published yet.',
     backToNews: 'Back to news',
   },

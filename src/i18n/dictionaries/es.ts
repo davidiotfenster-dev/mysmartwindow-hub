@@ -204,6 +204,8 @@ const es = {
     readArticle: 'Leer el artículo',
     minRead: 'min de lectura',
     related: 'Sigue leyendo',
+    aboutDevice: 'Noticias sobre el {name}',
+    fromBlog: 'En el blog',
     empty: 'Aún no hay noticias publicadas.',
     backToNews: 'Volver a noticias',
   },

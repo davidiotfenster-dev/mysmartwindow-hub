@@ -7,7 +7,8 @@ import { JsonLd } from '@/components/seo/JsonLd'
 import { Badge, ButtonLink, Section } from '@/components/ui/primitives'
 import { PdfViewer } from '@/components/resources/PdfViewer'
 import { resourceTypeMeta } from '@/data/taxonomy'
-import { CMS_ENABLED, getCategoryMap, getDeviceMap, getResourceById, getResources } from '@/lib/content'
+import { CMS_ENABLED, getCategoryMap, getDeviceMap, getNews, getResourceById, getResources } from '@/lib/content'
+import { newsForResource } from '@/lib/related-news'
 import { getDictionary } from '@/i18n'
 import { locales, localeMeta, type Locale } from '@/i18n/config'
 import { routes } from '@/lib/navigation'
@@ -113,13 +114,14 @@ export default async function ResourcePage({
   params: Promise<{ locale: Locale; id: string }>
 }) {
   const { locale, id } = await params
-  const [resource, resources, dict, videoMap, categoryMap, deviceMap] = await Promise.all([
+  const [resource, resources, dict, videoMap, categoryMap, deviceMap, news] = await Promise.all([
     getResourceById(id),
     getResources(),
     getDictionary(locale),
     getVideoMap(),
     getCategoryMap(),
     getDeviceMap(),
+    getNews(),
   ])
   if (!resource) notFound()
 
@@ -144,6 +146,9 @@ export default async function ResourcePage({
     .sort((a, b) => b.score - a.score)
     .slice(0, 4)
     .map((x) => toResourceView(x.r, locale, videoMap, categoryMap, deviceMap))
+
+  // Artículos del blog que enlazan a este recurso o hablan de su dispositivo
+  const relatedNews = newsForResource(news, resource.id, device)
 
   const crumbs = [
     { name: dict.nav.home, path: `/${locale}` },
@@ -381,6 +386,33 @@ export default async function ResourcePage({
                         </span>
                         <span className="mt-2 text-[0.78rem] text-fg-subtle">
                           {item.categoryName}
+                        </span>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+
+            {/* Noticias del blog: mismo formato compacto que los relacionados */}
+            {relatedNews.length > 0 && (
+              <div className="mt-12 border-t border-line pt-10">
+                <h2 className="font-display text-xl font-bold">{dict.news.fromBlog}</h2>
+                <ul className="mt-5 grid gap-3 sm:grid-cols-2">
+                  {relatedNews.map((post) => (
+                    <li key={post.slug}>
+                      <Link
+                        href={routes.noticia(locale, post.slug)}
+                        className="group flex h-full flex-col rounded-2xl border border-line p-5 transition-all hover:-translate-y-0.5 hover:border-brand-500/40"
+                      >
+                        <Badge tone="brand" className="self-start">
+                          {post.tag[locale]}
+                        </Badge>
+                        <span className="mt-3 font-display font-bold leading-snug transition-colors group-hover:text-brand-500">
+                          {post.title[locale]}
+                        </span>
+                        <span className="mt-2 text-[0.78rem] text-fg-subtle">
+                          {formatDate(post.publishedAt, locale)}
                         </span>
                       </Link>
                     </li>
