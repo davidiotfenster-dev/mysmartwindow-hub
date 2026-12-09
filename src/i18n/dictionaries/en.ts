@@ -2,9 +2,9 @@ import type { Dictionary } from './es'
 
 const en: Dictionary = {
   meta: {
-    title: 'MySmartWindow — Resource hub | IoT Fenster',
+    title: 'IoT Fenster — Home automation for windows, blinds and enclosures',
     description:
-      'Manuals, video tutorials and step-by-step cards to get the most out of your Connect and the MySmartWindow app.',
+      'Electronics and IoT engineering for window and door manufacturers. Control blinds, windows and awnings with Connect and the MySmartWindow app.',
   },
 
   nav: {

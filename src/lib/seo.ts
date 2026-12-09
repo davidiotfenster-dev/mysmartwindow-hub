@@ -115,7 +115,11 @@ export function organizationSchema(description?: string) {
     sameAs: [
       'https://www.linkedin.com/company/iotfenster/',
       'https://www.youtube.com/@MySmartWindow',
+      'https://www.instagram.com/iotfenster/',
+      'https://www.tiktok.com/@iotfenster',
     ],
+    // El mismo teléfono que el Perfil de Empresa de Google, para que coincidan.
+    telephone: '+34 660 80 43 91',
     logo: absolute('/icon.svg'),
     address: {
       '@type': 'PostalAddress',
