@@ -308,6 +308,7 @@ export function SupportAssistant({
         label={a.pulsarito.label}
         closeLabel={a.pulsarito.closeMessage}
         messages={a.pulsarito.messages}
+        christmasMessages={a.pulsarito.christmasMessages}
       />
     </div>
   )

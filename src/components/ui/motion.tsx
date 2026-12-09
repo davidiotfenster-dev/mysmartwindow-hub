@@ -10,6 +10,8 @@ import {
   type Variants,
 } from 'framer-motion'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { Snowflake } from 'lucide-react'
+import { useChristmas } from '@/lib/season'
 import { cn } from '@/lib/utils'
 
 /* ==========================================================================
@@ -302,6 +304,74 @@ export function ChevronRain({ count = 14, className }: { count?: number; classNa
         >
           <path d="M18 27 50 87 82 27" stroke="currentColor" strokeWidth={11} />
         </svg>
+      ))}
+    </div>
+  )
+}
+
+/* ==========================================================================
+   Snowfall — copos cayendo por todo el bloque, solo en Navidad (ver lib/season)
+   ========================================================================== */
+export function Snowfall({
+  count = 16,
+  sizes = [9, 19],
+  className,
+  flakeClassName = 'text-brand-500/55 dark:text-white/65',
+}: {
+  count?: number
+  /** Tamaño mínimo y máximo de los copos, en píxeles. */
+  sizes?: [number, number]
+  className?: string
+  /** Color de los copos. Por defecto, blanco en oscuro y azul de marca en claro. */
+  flakeClassName?: string
+}) {
+  const [minSize, maxSize] = sizes
+  const reduced = useReducedMotion()
+  const christmas = useChristmas()
+  const [flakes, setFlakes] = useState<
+    { left: number; delay: number; dur: number; sway: number; size: number }[]
+  >([])
+
+  useEffect(() => {
+    // Se genera en cliente para no romper la hidratación con valores aleatorios
+    setFlakes(
+      Array.from({ length: count }, (_, i) => ({
+        left: (i / count) * 100 + Math.random() * 5,
+        // Retardo negativo: al cargar ya hay copos a media caída, no una fila que arranca arriba
+        delay: -Math.random() * 16,
+        dur: 11 + Math.random() * 9,
+        sway: 3 + Math.random() * 3,
+        size: minSize + Math.random() * (maxSize - minSize),
+      }))
+    )
+  }, [count, minSize, maxSize])
+
+  if (reduced || !christmas) return null
+
+  return (
+    <div className={cn('pointer-events-none absolute inset-0 overflow-hidden', className)} aria-hidden="true">
+      {flakes.map((flake, i) => (
+        // El carril mide lo que el bloque y es lo que cae; el copo se mece dentro.
+        // En móvil solo se ve la mitad, para no recargar una pantalla estrecha.
+        <span
+          key={i}
+          className={cn('absolute inset-y-0', i % 2 === 1 && 'hidden sm:block')}
+          style={{
+            left: `${flake.left}%`,
+            width: flake.size,
+            animation: `snow-fall ${flake.dur}s linear ${flake.delay}s infinite`,
+          }}
+        >
+          <Snowflake
+            className={cn('block', flakeClassName)}
+            strokeWidth={1.6}
+            style={{
+              width: flake.size,
+              height: flake.size,
+              animation: `snow-sway ${flake.sway}s ease-in-out ${flake.delay}s infinite alternate`,
+            }}
+          />
+        </span>
       ))}
     </div>
   )

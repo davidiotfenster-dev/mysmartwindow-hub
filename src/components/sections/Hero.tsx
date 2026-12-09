@@ -13,9 +13,11 @@ import {
 import { ArrowRight, PlayCircle, AlertTriangle } from 'lucide-react'
 import { useCallback, useEffect, useRef, useState } from 'react'
 
+import { ChristmasWindowScene } from '@/components/sections/ChristmasWindowScene'
 import { ButtonLink } from '@/components/ui/primitives'
-import { ChevronRain, Counter, Magnetic } from '@/components/ui/motion'
+import { ChevronRain, Counter, Magnetic, Snowfall } from '@/components/ui/motion'
 import { routes } from '@/lib/navigation'
+import { useChristmas } from '@/lib/season'
 import type { Dictionary } from '@/i18n'
 import type { Locale } from '@/i18n/config'
 
@@ -65,6 +67,8 @@ export function Hero({
         <div className="absolute -left-40 -top-40 h-[34rem] w-[34rem] rounded-full bg-brand-500/18 blur-[120px] animate-[aurora_18s_ease-in-out_infinite_alternate]" />
         <div className="absolute -right-32 top-20 h-[30rem] w-[30rem] rounded-full bg-signal-500/12 blur-[120px] animate-[aurora_22s_ease-in-out_infinite_alternate-reverse]" />
         <ChevronRain count={12} className="opacity-70" />
+        {/* Solo en Navidad: se pone y se quita solo */}
+        <Snowfall />
       </div>
 
       <div className="container-page">
@@ -189,6 +193,8 @@ function WindowMockup({ reduced, dict, onExplode }: { reduced: boolean; dict: Di
   const appBlindClip = useTransform(cover, (value) => `inset(0 0 ${100 - value}% 0)`)
   const travel = useRef<AnimationPlaybackControls | null>(null)
   const [moving, setMoving] = useState(false)
+  /** En Navidad la ventana da a un paisaje nevado; cambia con la persiana aún bajada. */
+  const christmas = useChristmas()
 
   // Easter Egg State
   const clickCount = useRef(0)
@@ -273,17 +279,24 @@ function WindowMockup({ reduced, dict, onExplode }: { reduced: boolean; dict: Di
       <div className="absolute inset-x-4 top-0 bottom-16 overflow-hidden rounded-[2rem] border border-line bg-gradient-to-b from-signal-500/18 via-brand-500/8 to-transparent shadow-[0_40px_90px_-40px_rgb(0_151_178/0.6)] sm:inset-x-8">
         {/* Cielo */}
         <div className="absolute inset-0 bg-gradient-to-b from-signal-400/30 via-brand-400/12 to-brand-900/25" />
-        <div className="absolute right-8 top-12 h-14 w-14 rounded-full bg-amber-300/75 blur-[2px] animate-[float_7s_ease-in-out_infinite]" />
+        {christmas ? (
+          /* Solo en Navidad: paisaje nevado con muñeco de nieve; se quita solo */
+          <ChristmasWindowScene />
+        ) : (
+          <>
+            <div className="absolute right-8 top-12 h-14 w-14 rounded-full bg-amber-300/75 blur-[2px] animate-[float_7s_ease-in-out_infinite]" />
 
-        {/* Paisaje: horizonte y siluetas, para que la ventana dé a algún sitio */}
-        <div className="absolute inset-x-0 bottom-0 h-1/3" aria-hidden="true">
-          <div className="absolute inset-x-0 bottom-0 h-px bg-brand-300/30" />
-          <div className="absolute bottom-0 left-[8%] h-14 w-10 rounded-t-sm bg-brand-900/35" />
-          <div className="absolute bottom-0 left-[20%] h-20 w-8 rounded-t-sm bg-brand-900/45" />
-          <div className="absolute bottom-0 left-[31%] h-10 w-12 rounded-t-sm bg-brand-900/30" />
-          <div className="absolute bottom-0 right-[24%] h-16 w-9 rounded-t-sm bg-brand-900/40" />
-          <div className="absolute bottom-0 right-[10%] h-11 w-14 rounded-t-sm bg-brand-900/30" />
-        </div>
+            {/* Paisaje: horizonte y siluetas, para que la ventana dé a algún sitio */}
+            <div className="absolute inset-x-0 bottom-0 h-1/3" aria-hidden="true">
+              <div className="absolute inset-x-0 bottom-0 h-px bg-brand-300/30" />
+              <div className="absolute bottom-0 left-[8%] h-14 w-10 rounded-t-sm bg-brand-900/35" />
+              <div className="absolute bottom-0 left-[20%] h-20 w-8 rounded-t-sm bg-brand-900/45" />
+              <div className="absolute bottom-0 left-[31%] h-10 w-12 rounded-t-sm bg-brand-900/30" />
+              <div className="absolute bottom-0 right-[24%] h-16 w-9 rounded-t-sm bg-brand-900/40" />
+              <div className="absolute bottom-0 right-[10%] h-11 w-14 rounded-t-sm bg-brand-900/30" />
+            </div>
+          </>
+        )}
 
         {/* Marco / cruceta */}
         <div className="absolute inset-0" aria-hidden="true">

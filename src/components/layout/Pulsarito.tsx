@@ -2,7 +2,9 @@
 
 import { AnimatePresence, motion } from 'framer-motion'
 import { X } from 'lucide-react'
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
+
+import { useChristmas } from '@/lib/season'
 
 /**
  * Pulsarito, el botón del asistente: el pulsador redondo C-PULSAR de IoT Fenster.
@@ -16,11 +18,18 @@ import { useEffect, useRef, useState } from 'react'
  * El dibujo es el de Pulsarito Morales, el primo C-PULSAR de la mascota del
  * panel interno (repo panel, public/mascota.js, primoSVG), sin tocar. Los
  * movimientos están en globals.css (clases pul-*).
+ *
+ * En Navidad (del 1 de diciembre al 6 de enero, según la fecha del visitante)
+ * lleva el gorro de Papá Noel de la familia Morales y abre con una felicitación.
+ * Se pone y se quita solo: no hay que tocar nada cuando pasan las fiestas.
  */
 
 /** Misma escala (0,8 px por unidad del dibujo) cerrado y abierto. */
 const VIEWBOX_CLOSED = '17 34 78 84'
 const VIEWBOX_OPEN = '6 30 108 128'
+/** Con gorro: la misma escala y 30 unidades más por arriba, para que quepa. */
+const VIEWBOX_CLOSED_HAT = '17 4 78 114'
+const VIEWBOX_OPEN_HAT = '6 4 108 154'
 
 /** Cerrado: el primer mensaje a los 20-40 s y los siguientes cada 60-150 s. */
 const FIRST_MESSAGE_MS: [number, number] = [20_000, 40_000]
@@ -65,6 +74,7 @@ export function Pulsarito({
   label,
   closeLabel,
   messages,
+  christmasMessages,
 }: {
   open: boolean
   onToggle: () => void
@@ -74,7 +84,15 @@ export function Pulsarito({
   label: string
   closeLabel: string
   messages: string[]
+  /** Solo en Navidad: el primero es el saludo inicial y el resto se mezclan con `messages`. */
+  christmasMessages: string[]
 }) {
+  const christmas = useChristmas()
+  const pool = useMemo(
+    () => (christmas ? [...christmasMessages, ...messages] : messages),
+    [christmas, christmasMessages, messages]
+  )
+
   const [message, setMessage] = useState<string | null>(null)
   const [gesture, setGesture] = useState<Gesture | null>(null)
   const [blink, setBlink] = useState(false)
@@ -87,13 +105,18 @@ export function Pulsarito({
     dismissed.current = readDismissed()
   }, [])
 
+  // Si cambian los mensajes (al empezar la Navidad), la bolsa se vuelve a llenar
+  useEffect(() => {
+    bag.current = []
+  }, [pool])
+
   // Cerrado: mensajes en el bocadillo
   useEffect(() => {
     if (open) {
       setMessage(null)
       return
     }
-    if (messages.length === 0) return
+    if (pool.length === 0) return
 
     let talkTimer: ReturnType<typeof setTimeout>
     let hideTimer: ReturnType<typeof setTimeout>
@@ -101,7 +124,12 @@ export function Pulsarito({
     /** De una bolsa barajada: no se repite ninguno hasta haberlos dicho todos. */
     function nextMessage(): string {
       if (bag.current.length === 0) {
-        bag.current = [...messages].sort(() => Math.random() - 0.5)
+        bag.current = [...pool].sort(() => Math.random() - 0.5)
+      }
+      // En Navidad lo primero que dice es la felicitación
+      if (christmas && spoken.current === 0 && christmasMessages.length > 0) {
+        bag.current = bag.current.filter((text) => text !== christmasMessages[0])
+        return christmasMessages[0]
       }
       return bag.current.pop() as string
     }
@@ -111,8 +139,8 @@ export function Pulsarito({
         if (dismissed.current >= MAX_DISMISSED) return
         // Con la pestaña oculta nadie lo ve: se espera al siguiente turno
         if (!document.hidden) {
-          spoken.current += 1
           setMessage(nextMessage())
+          spoken.current += 1
           hideTimer = setTimeout(() => setMessage(null), MESSAGE_VISIBLE_MS)
         }
         schedule(between(NEXT_MESSAGE_MS))
@@ -124,7 +152,7 @@ export function Pulsarito({
       clearTimeout(talkTimer)
       clearTimeout(hideTimer)
     }
-  }, [open, messages])
+  }, [open, pool, christmas, christmasMessages])
 
   // Abierto: gestos y parpadeo. Con "movimiento reducido" no hay ninguno.
   useEffect(() => {
@@ -222,7 +250,15 @@ export function Pulsarito({
         <span className="pul-hop block">
           <span className="pul-float block">
             <svg
-              viewBox={open ? VIEWBOX_OPEN : VIEWBOX_CLOSED}
+              viewBox={
+                christmas
+                  ? open
+                    ? VIEWBOX_OPEN_HAT
+                    : VIEWBOX_CLOSED_HAT
+                  : open
+                    ? VIEWBOX_OPEN
+                    : VIEWBOX_CLOSED
+              }
               aria-hidden="true"
               className={`block h-auto overflow-visible ${open ? 'w-[5.4rem]' : 'w-[3.9rem]'}`}
             >
@@ -310,6 +346,21 @@ export function Pulsarito({
                 </g>
                 <path d="M47 83 Q56 91 65 83" fill="none" stroke="#9fd0ff" strokeWidth="2.6" strokeLinecap="round" />
               </g>
+
+              {/* gorro de Papá Noel: el de mascotas/personajes/Navidad, solo en Navidad */}
+              {christmas && (
+                <g transform="translate(50 45) rotate(-14) scale(0.8)">
+                  <path
+                    d="M-19 0 Q-16 -30 4 -40 Q20 -46 30 -30 Q24 -32 18 -27 Q14 -12 19 0 Z"
+                    fill="#d7263d"
+                    stroke="#8f1424"
+                    strokeWidth="1.6"
+                    strokeLinejoin="round"
+                  />
+                  <circle cx="31" cy="-27" r="6.5" fill="#fff" stroke="#c9ccd2" strokeWidth="1.2" />
+                  <rect x="-23" y="-5" width="46" height="11" rx="5.5" fill="#fff" stroke="#c9ccd2" strokeWidth="1.2" />
+                </g>
+              )}
             </svg>
           </span>
         </span>
