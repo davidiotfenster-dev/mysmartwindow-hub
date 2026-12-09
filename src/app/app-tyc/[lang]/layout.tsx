@@ -1,10 +1,10 @@
 import type { Viewport } from 'next'
 import { notFound } from 'next/navigation'
-import { League_Spartan, Montserrat } from 'next/font/google'
 import '../../globals.css'
 
 import { Providers } from '@/components/providers'
 import { isTycLang } from '@/data/app-tyc'
+import { leagueSpartan, montserrat } from '@/lib/fonts'
 
 /**
  * Raiz de las paginas de Terminos y Condiciones de la app. Vive fuera de
@@ -18,20 +18,6 @@ export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
 }
-
-const leagueSpartan = League_Spartan({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700', '800'],
-  variable: '--font-league-spartan',
-  display: 'swap',
-})
-
-const montserrat = Montserrat({
-  subsets: ['latin'],
-  weight: ['300', '400', '500', '600', '700'],
-  variable: '--font-montserrat',
-  display: 'swap',
-})
 
 export default async function AppTycLayout({
   children,

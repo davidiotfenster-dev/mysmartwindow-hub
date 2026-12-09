@@ -1,5 +1,4 @@
 import type { Metadata, Viewport } from 'next'
-import { League_Spartan, Montserrat } from 'next/font/google'
 import { notFound } from 'next/navigation'
 import '../globals.css'
 
@@ -19,20 +18,7 @@ import { SupportAssistant } from '@/components/layout/SupportAssistant'
 import { getDictionary } from '@/i18n'
 import { isLocale, locales, localeMeta, type Locale } from '@/i18n/config'
 import { CMS_ENABLED, getCategories, getResources, getSiteSettings, getVisibleDevices } from '@/lib/content'
-
-const leagueSpartan = League_Spartan({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700', '800'],
-  variable: '--font-league-spartan',
-  display: 'swap',
-})
-
-const montserrat = Montserrat({
-  subsets: ['latin'],
-  weight: ['300', '400', '500', '600', '700'],
-  variable: '--font-montserrat',
-  display: 'swap',
-})
+import { leagueSpartan, montserrat } from '@/lib/fonts'
 
 /**
  * La imagen de Docker se compila sin acceso al CMS (STRAPI_URL solo existe al

@@ -1,8 +1,8 @@
 import type { Metadata, Viewport } from 'next'
-import { League_Spartan, Montserrat } from 'next/font/google'
 import '../globals.css'
 
 import { Providers } from '@/components/providers'
+import { leagueSpartan, montserrat } from '@/lib/fonts'
 
 /**
  * Raiz obligatoria de esta ruta: vive fuera de [locale], asi que no hereda su
@@ -20,20 +20,6 @@ export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
 }
-
-const leagueSpartan = League_Spartan({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700', '800'],
-  variable: '--font-league-spartan',
-  display: 'swap',
-})
-
-const montserrat = Montserrat({
-  subsets: ['latin'],
-  weight: ['300', '400', '500', '600', '700'],
-  variable: '--font-montserrat',
-  display: 'swap',
-})
 
 export default function AppQuickHelpLayout({ children }: { children: React.ReactNode }) {
   return (
