@@ -23,6 +23,51 @@ export interface SiteSettings {
   supportWhatsappMessage: Record<Locale, string>
   socialLinks: { label: string; url: string }[]
   seo: SiteSeo
+  newsletterPrompt: NewsletterPromptSettings
+}
+
+/**
+ * Aviso que invita a suscribirse a la newsletter. Todo se ajusta desde
+ * "Ajustes del sitio" del CMS; un texto vacío usa el del diccionario.
+ */
+export interface NewsletterPromptSettings {
+  enabled: boolean
+  /** Segundos en la página antes de mostrarlo. */
+  delaySeconds: number
+  /** O antes, si baja este porcentaje de la página (0 = no cuenta). */
+  scrollPercent: number
+  /** Días que no vuelve a salir si el visitante lo cierra. */
+  daysHidden: number
+  title: Record<Locale, string>
+  text: Record<Locale, string>
+  /** Ventajas, una por línea. */
+  points: Record<Locale, string>
+  button: Record<Locale, string>
+}
+
+const NUMBER_DEFAULTS = { delaySeconds: 25, scrollPercent: 40, daysHidden: 30 }
+
+function numberOr(value: unknown, fallback: number, min: number, max: number): number {
+  const n = typeof value === 'number' ? value : Number.NaN
+  return Number.isFinite(n) ? Math.min(max, Math.max(min, Math.round(n))) : fallback
+}
+
+const EMPTY_TEXT: Record<Locale, string> = { es: '', en: '', it: '' }
+
+/**
+ * Como pickLocalized, pero sin tomar prestado el texto de otro idioma: si en
+ * el CMS solo se rellena el español, el aviso en inglés e italiano sigue con
+ * los textos del diccionario en vez de salir en español.
+ */
+function ownLocalized(
+  bucket: Partial<Record<Locale, Record<string, unknown>>>,
+  field: string
+): Record<Locale, string> {
+  const read = (l: Locale) => {
+    const v = bucket[l]?.[field]
+    return typeof v === 'string' ? v.trim() : ''
+  }
+  return { es: read('es'), en: read('en'), it: read('it') }
 }
 
 /**
@@ -52,6 +97,14 @@ const FALLBACK: SiteSettings = {
   },
   socialLinks: [],
   seo: {},
+  newsletterPrompt: {
+    enabled: true,
+    ...NUMBER_DEFAULTS,
+    title: EMPTY_TEXT,
+    text: EMPTY_TEXT,
+    points: EMPTY_TEXT,
+    button: EMPTY_TEXT,
+  },
 }
 
 export const getSiteSettings = cache(async (): Promise<SiteSettings> => {
@@ -85,5 +138,16 @@ export const getSiteSettings = cache(async (): Promise<SiteSettings> => {
       ? (base.socialLinks as { label: string; url: string }[])
       : [],
     seo: seoOverrideLocalized(byLocale),
+    newsletterPrompt: {
+      // Sin tocar en el CMS (campo vacío) está activado: solo lo apaga un "false".
+      enabled: base.newsletterPromptEnabled !== false,
+      delaySeconds: numberOr(base.newsletterPromptDelaySeconds, NUMBER_DEFAULTS.delaySeconds, 0, 600),
+      scrollPercent: numberOr(base.newsletterPromptScrollPercent, NUMBER_DEFAULTS.scrollPercent, 0, 100),
+      daysHidden: numberOr(base.newsletterPromptDaysHidden, NUMBER_DEFAULTS.daysHidden, 1, 365),
+      title: ownLocalized(byLocale, 'newsletterPromptTitle'),
+      text: ownLocalized(byLocale, 'newsletterPromptText'),
+      points: ownLocalized(byLocale, 'newsletterPromptPoints'),
+      button: ownLocalized(byLocale, 'newsletterPromptButton'),
+    },
   }
 })

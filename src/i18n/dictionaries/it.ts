@@ -268,6 +268,21 @@ const it: Dictionary = {
     error: 'Controlla l’email e riprova.',
   },
 
+  newsletterPrompt: {
+    eyebrow: 'Newsletter MySmartWindow',
+    title: 'Sfrutta al massimo le tue tapparelle smart',
+    text: 'Ti avvisiamo per primo delle nuove guide, dei trucchi dell’app e di quello che lanceremo.',
+    points: 'Nuove guide e video, appena pubblicati\nTrucchi per automatizzare con Alexa, Google Home e IFTTT\nLanci e novità, prima di tutti',
+    button: 'Voglio riceverla',
+    placeholder: 'La tua email',
+    finePrint: 'Niente spam: solo quando c’è qualcosa di utile. Puoi disiscriverti quando vuoi.',
+    privacy: 'Privacy',
+    dismiss: 'Non ora',
+    close: 'Chiudi',
+    success: 'Fatto! Sei dei nostri. Ti scriveremo quando ci sarà qualcosa che vale la pena.',
+    error: 'Non è stato possibile inviarla. Controlla l’email e riprova.',
+  },
+
   footer: {
     tagline: 'Ingegneria IoT per chiusure.',
     quickLinks: 'Link rapidi',

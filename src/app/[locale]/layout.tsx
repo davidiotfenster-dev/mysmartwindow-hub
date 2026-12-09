@@ -12,11 +12,13 @@ import { JsonLd } from '@/components/seo/JsonLd'
 import { alternates, jsonLd, organizationSchema, websiteSchema, SITE_URL } from '@/lib/seo'
 import { BackToTop } from '@/components/layout/BackToTop'
 import { CookieBanner } from '@/components/layout/CookieBanner'
+import { NewsletterPrompt } from '@/components/layout/NewsletterPrompt'
 import { Analytics } from '@/components/layout/Analytics'
 import { CommandPalette } from '@/components/layout/CommandPalette'
 import { SupportAssistant } from '@/components/layout/SupportAssistant'
 import { getDictionary } from '@/i18n'
 import { isLocale, locales, localeMeta, type Locale } from '@/i18n/config'
+import { routes } from '@/lib/navigation'
 import { CMS_ENABLED, getCategories, getResources, getSiteSettings, getVisibleDevices } from '@/lib/content'
 import { leagueSpartan, montserrat } from '@/lib/fonts'
 
@@ -91,6 +93,9 @@ export default async function LocaleLayout({
     getSiteSettings(),
     getVisibleDevices(),
   ])
+
+  // Invitación a la newsletter: se activa y se ajusta en "Ajustes del sitio" del CMS
+  const prompt = settings.newsletterPrompt
 
   // El asistente ofrece WhatsApp como salida; sin número configurado, no lo propone.
   const whatsapp = settings.whatsappNumber
@@ -174,6 +179,26 @@ export default async function LocaleLayout({
             whatsapp={whatsapp}
           />
           <CookieBanner dict={dict} locale={typedLocale} />
+          {prompt.enabled && (
+            <NewsletterPrompt
+              delaySeconds={prompt.delaySeconds}
+              scrollPercent={prompt.scrollPercent}
+              daysHidden={prompt.daysHidden}
+              texts={{
+                ...dict.newsletterPrompt,
+                // Lo escrito en el CMS manda; si está vacío, el texto del diccionario
+                title: prompt.title[typedLocale] || dict.newsletterPrompt.title,
+                text: prompt.text[typedLocale] || dict.newsletterPrompt.text,
+                button: prompt.button[typedLocale] || dict.newsletterPrompt.button,
+                points: (prompt.points[typedLocale] || dict.newsletterPrompt.points)
+                  .split('\n')
+                  .map((line) => line.trim())
+                  .filter(Boolean)
+                  .slice(0, 5),
+                privacyHref: routes.privacidad(typedLocale),
+              }}
+            />
+          )}
           <CommandPalette locale={typedLocale} dict={dict} index={searchIndex} categories={categories} />
         </Providers>
         {process.env.NEXT_PUBLIC_GA_ID && (

@@ -268,6 +268,21 @@ const en: Dictionary = {
     error: 'Check the email and try again.',
   },
 
+  newsletterPrompt: {
+    eyebrow: 'MySmartWindow newsletter',
+    title: 'Get the most out of your smart shutters',
+    text: 'Be the first to hear about new guides, app tips and what we launch next.',
+    points: 'New guides and videos, as soon as they are out\nTips to automate with Alexa, Google Home and IFTTT\nLaunches and news, before anyone else',
+    button: 'Sign me up',
+    placeholder: 'Your email',
+    finePrint: 'No spam: only when there is something useful. Unsubscribe any time.',
+    privacy: 'Privacy',
+    dismiss: 'Not now',
+    close: 'Close',
+    success: 'Done! You are in. We will write when there is something worth reading.',
+    error: 'It could not be sent. Check the email and try again.',
+  },
+
   footer: {
     tagline: 'IoT engineering for enclosures.',
     quickLinks: 'Quick links',

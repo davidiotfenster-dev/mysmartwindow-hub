@@ -8,6 +8,7 @@ import { cn } from '@/lib/utils'
 import type { Dictionary } from '@/i18n'
 import { withBasePath } from '@/lib/base-path'
 import { trackEvent } from '@/lib/analytics'
+import { markNewsletterSubscribed } from '@/lib/newsletter-storage'
 
 type Status = 'idle' | 'loading' | 'ok' | 'error'
 
@@ -26,6 +27,8 @@ export function NewsletterForm({ dict }: { dict: Dictionary }) {
       })
       if (!res.ok) throw new Error('bad response')
       setStatus('ok')
+      // Así el aviso de la newsletter ya no le vuelve a salir
+      markNewsletterSubscribed()
       trackEvent('sign_up', { method: 'newsletter' })
       setEmail('')
     } catch {

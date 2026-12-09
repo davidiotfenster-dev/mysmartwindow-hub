@@ -267,6 +267,21 @@ const es = {
     error: 'Revisa el email e inténtalo de nuevo.',
   },
 
+  newsletterPrompt: {
+    eyebrow: 'Newsletter MySmartWindow',
+    title: 'Saca todo el partido a tus persianas inteligentes',
+    text: 'Te avisamos antes que nadie de las guías nuevas, los trucos de la app y lo próximo que lanzamos.',
+    points: 'Guías y vídeos nuevos, en cuanto se publican\nTrucos para automatizar con Alexa, Google Home e IFTTT\nLanzamientos y novedades, antes que nadie',
+    button: 'Quiero recibirla',
+    placeholder: 'Tu email',
+    finePrint: 'Sin spam: solo cuando hay algo útil. Te das de baja cuando quieras.',
+    privacy: 'Privacidad',
+    dismiss: 'Ahora no',
+    close: 'Cerrar',
+    success: '¡Hecho! Ya estás dentro. Te escribiremos cuando haya algo que merezca la pena.',
+    error: 'No se ha podido enviar. Revisa el email e inténtalo otra vez.',
+  },
+
   footer: {
     tagline: 'Ingeniería IoT para cerramientos.',
     quickLinks: 'Enlaces rápidos',
