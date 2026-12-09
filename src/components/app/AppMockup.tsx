@@ -4,8 +4,8 @@ import type { LucideIcon } from 'lucide-react'
 import { cn } from '@/lib/utils'
 
 /** Misma captura real que se usa en el móvil del hero de portada. */
-const APP_SCREENSHOT_URL = '/hero/app-screenshot.webp'
-const APP_SCREENSHOT_RATIO = '1280/2856'
+const APP_SCREENSHOT_URL = '/hero/app-mysmartwindow.webp'
+const APP_SCREENSHOT_RATIO = '1320/2868'
 
 /** Móvil estático con la captura real de la app, reutilizado en la portada y en /mysmartwindow. */
 export function AppPhoneMockup({ className }: { className?: string }) {
@@ -24,7 +24,7 @@ export function AppPhoneMockup({ className }: { className?: string }) {
           className="relative overflow-hidden rounded-[2.15rem] bg-ink-900"
           style={{ aspectRatio: APP_SCREENSHOT_RATIO }}
         >
-          <div className="absolute left-1/2 top-0 z-10 h-[1.1rem] w-[38%] -translate-x-1/2 rounded-b-xl bg-ink-950" />
+          {/* Sin muesca dibujada: la captura de iOS ya trae la isla del iPhone */}
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={APP_SCREENSHOT_URL}
