@@ -156,16 +156,20 @@ export function Hero({
   )
 }
 
-/** Captura real de la app controlando el Pulsar, para la pantalla del móvil del mockup. */
-const APP_SCREENSHOT_URL = '/hero/app-screenshot.webp'
+/**
+ * Captura real de la app MySmartWindow (iOS, con su logotipo en la ventana),
+ * para la pantalla del móvil del mockup. Ya trae la isla del iPhone arriba, así
+ * que el marco no dibuja muesca.
+ */
+const APP_SCREENSHOT_URL = '/hero/app-mysmartwindow.webp'
 /** Proporción exacta de la captura, para que se vea completa sin recortes dentro del marco. */
-const APP_SCREENSHOT_RATIO = '1280/2856'
+const APP_SCREENSHOT_RATIO = '1320/2868'
 /** Foto real del Pulsar (con el fondo ya recortado), para montarla sobre el marco de la ventana. */
 const PULSAR_PHOTO_URL = '/hero/pulsar-button.webp'
 /** La misma ventana de la app pero con la persiana bajada del todo: se va descubriendo por arriba. */
-const APP_BLIND_URL = '/hero/app-blind.webp'
+const APP_BLIND_URL = '/hero/app-mysmartwindow-blind.webp'
 /** Dónde cae esa ventana dentro de la captura, en % de la imagen. */
-const APP_WINDOW = { left: '36.8%', top: '34.17%', width: '53.05%' }
+const APP_WINDOW = { left: '38.03%', top: '34.62%', width: '49.85%' }
 
 /** Cuánto tapa la persiana, en % de la ventana, en cada extremo del recorrido. */
 const BLIND_CLOSED = 100
@@ -178,8 +182,8 @@ const BLIND_TRAVEL = 2.6
  * imagen. Van encima de las flechas que ya salen dibujadas en la captura,
  * así que si algún día se cambia la captura hay que reajustarlos.
  */
-const APP_CONTROLS = { left: '12.8%', width: '16.7%', height: '7.3%' }
-const APP_CONTROL_TOP = { up: '35.5%', stop: '46.3%', down: '57.3%' }
+const APP_CONTROLS = { left: '14.7%', width: '15.15%', height: '6.97%' }
+const APP_CONTROL_TOP = { up: '35.95%', stop: '46.48%', down: '57.04%' }
 
 /* ==========================================================================
    Mockup: una ventana con persiana motorizada que sube y baja de verdad
@@ -390,9 +394,6 @@ function WindowMockup({ reduced, dict, onExplode }: { reduced: boolean; dict: Di
             className="relative overflow-hidden rounded-[1.7rem] bg-ink-900 text-white"
             style={{ aspectRatio: APP_SCREENSHOT_RATIO }}
           >
-            {/* Notch */}
-            <div className="absolute left-1/2 top-0 z-20 h-[0.9rem] w-[38%] -translate-x-1/2 rounded-b-lg bg-ink-950" />
-
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={APP_SCREENSHOT_URL}
