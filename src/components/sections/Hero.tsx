@@ -10,7 +10,7 @@ import {
   type AnimationPlaybackControls,
   AnimatePresence,
 } from 'framer-motion'
-import { ArrowRight, PlayCircle, AlertTriangle } from 'lucide-react'
+import { ArrowRight, PlayCircle, AlertTriangle, Lock } from 'lucide-react'
 import { useCallback, useEffect, useRef, useState } from 'react'
 
 import { ChristmasWindowScene } from '@/components/sections/ChristmasWindowScene'
@@ -184,6 +184,9 @@ const BLIND_TRAVEL = 2.6
  */
 const APP_CONTROLS = { left: '14.7%', width: '15.15%', height: '6.97%' }
 const APP_CONTROL_TOP = { up: '35.95%', stop: '46.48%', down: '57.04%' }
+/** El candado y la bombilla del led, también encima de los de la captura (misma fila, a cada lado). */
+const APP_LOCK = { left: '4.2%', top: '18.15%', width: '10.61%', height: '4.88%' }
+const APP_LED = { left: '84.05%', top: '18.15%', width: '10.61%', height: '4.88%' }
 
 /* ==========================================================================
    Mockup: una ventana con persiana motorizada que sube y baja de verdad
@@ -199,6 +202,10 @@ function WindowMockup({ reduced, dict, onExplode }: { reduced: boolean; dict: Di
   const [moving, setMoving] = useState(false)
   /** Sentido del último recorrido: el Pulsar arranca en el contrario tras una parada. */
   const lastDirection = useRef<'up' | 'down'>('up')
+  /** La bombilla de la app enciende y apaga el led del Pulsar del marco. */
+  const [ledOn, setLedOn] = useState(true)
+  /** El candado de la app bloquea el botón físico: el Pulsar deja de mover la persiana. */
+  const [locked, setLocked] = useState(false)
   /** En Navidad la ventana da a un paisaje nevado; cambia con la persiana aún bajada. */
   const christmas = useChristmas()
 
@@ -289,8 +296,11 @@ function WindowMockup({ reduced, dict, onExplode }: { reduced: boolean; dict: Di
    * pulsación baja, la siguiente para y la siguiente sube (bajar, parar, subir,
    * parar...). En marcha, pulsar siempre para. Parado, arranca en el sentido
    * contrario al último recorrido, salvo en los topes, donde solo cabe uno.
+   * Con el candado de la app echado no hace nada: las flechas de la app sí
+   * siguen moviendo la persiana.
    */
   const toggle = () => {
+    if (locked) return
     if (moving) {
       halt()
       return
@@ -373,7 +383,7 @@ function WindowMockup({ reduced, dict, onExplode }: { reduced: boolean; dict: Di
           <span className="absolute inset-y-0 left-[24%] w-px bg-white/12" />
           {/* La luz del LED derramándose sobre el perfil */}
           <span
-            className={`absolute left-1/2 top-1/2 h-24 w-24 -translate-x-1/2 -translate-y-1/2 rounded-full bg-signal-400/25 blur-xl transition-opacity duration-500 ${moving ? 'opacity-100' : 'opacity-50'}`}
+            className={`absolute left-1/2 top-1/2 h-24 w-24 -translate-x-1/2 -translate-y-1/2 rounded-full bg-signal-400/25 blur-xl transition-opacity duration-500 ${!ledOn ? 'opacity-0' : moving ? 'opacity-100' : 'opacity-50'}`}
           />
         </motion.div>
 
@@ -389,7 +399,7 @@ function WindowMockup({ reduced, dict, onExplode }: { reduced: boolean; dict: Di
           className="pointer-events-auto absolute left-0 top-1/2 z-20 grid -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full transition-transform duration-300 hover:scale-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-signal-400"
         >
           <span
-            className={`absolute inset-0 -m-1 rounded-full bg-signal-400/40 blur-[6px] motion-safe:animate-[pulse-ring_2.4s_cubic-bezier(0.4,0,0.6,1)_infinite] ${moving ? 'opacity-100' : 'opacity-70'}`}
+            className={`absolute inset-0 -m-1 rounded-full bg-signal-400/40 blur-[6px] transition-opacity duration-300 motion-safe:animate-[pulse-ring_2.4s_cubic-bezier(0.4,0,0.6,1)_infinite] ${!ledOn ? 'hidden' : moving ? 'opacity-100' : 'opacity-70'}`}
           />
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
@@ -397,7 +407,7 @@ function WindowMockup({ reduced, dict, onExplode }: { reduced: boolean; dict: Di
             alt=""
             width={96}
             height={96}
-            className="relative h-7 w-7 drop-shadow-[0_2px_4px_rgba(0,0,0,0.75)] sm:h-8 sm:w-8"
+            className={`relative h-7 w-7 drop-shadow-[0_2px_4px_rgba(0,0,0,0.75)] transition-[filter] duration-300 sm:h-8 sm:w-8 ${ledOn ? '' : 'brightness-50 grayscale'}`}
           />
         </motion.button>
       </div>
@@ -452,6 +462,28 @@ function WindowMockup({ reduced, dict, onExplode }: { reduced: boolean; dict: Di
                 className="absolute z-10 rounded-full ring-white/0 transition-all duration-200 hover:bg-white/15 hover:ring-2 hover:ring-white/50 active:scale-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal-400"
               />
             ))}
+
+            {/* Candado: en rojo y cerrado, el Pulsar del marco deja de responder */}
+            <button
+              type="button"
+              onClick={() => setLocked((value) => !value)}
+              aria-label={dict.hero.lockToggle}
+              aria-pressed={locked}
+              style={APP_LOCK}
+              className={`absolute z-10 grid place-items-center rounded-full transition-all duration-200 hover:ring-2 hover:ring-white/50 active:scale-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal-400 ${locked ? 'bg-red-600' : 'hover:bg-white/15'}`}
+            >
+              {locked && <Lock className="h-[58%] w-[58%] text-white" strokeWidth={2.6} aria-hidden="true" />}
+            </button>
+
+            {/* Bombilla: apaga y enciende el led del Pulsar; apagada, su icono verde se queda gris */}
+            <button
+              type="button"
+              onClick={() => setLedOn((value) => !value)}
+              aria-label={dict.hero.ledToggle}
+              aria-pressed={ledOn}
+              style={APP_LED}
+              className={`absolute z-10 rounded-full transition-all duration-200 hover:ring-2 hover:ring-white/50 active:scale-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal-400 ${ledOn ? '' : 'backdrop-brightness-75 backdrop-grayscale'}`}
+            />
           </div>
         </div>
       </motion.div>

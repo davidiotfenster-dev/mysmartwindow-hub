@@ -78,6 +78,8 @@ const it: Dictionary = {
     blindStop: 'Fermare la tapparella',
     blindDown: 'Abbassare la tapparella',
     blindToggle: 'Pulsar: alzare o abbassare la tapparella',
+    ledToggle: 'Accendere o spegnere il LED del Pulsar',
+    lockToggle: 'Bloccare o sbloccare il pulsante fisico',
   },
 
   pillars: {

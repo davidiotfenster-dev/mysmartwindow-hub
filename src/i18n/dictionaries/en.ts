@@ -78,6 +78,8 @@ const en: Dictionary = {
     blindStop: 'Stop the blind',
     blindDown: 'Lower the blind',
     blindToggle: 'Pulsar: raise or lower the blind',
+    ledToggle: 'Turn the Pulsar LED on or off',
+    lockToggle: 'Lock or unlock the physical button',
   },
 
   pillars: {
