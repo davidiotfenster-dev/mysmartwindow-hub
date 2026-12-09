@@ -570,3 +570,34 @@
   0%, 100% { transform: translate(0, 0); }
   15%, 85% { transform: translate(3.5px, 0); }
 }
+
+/* ==========================================================================
+   Copos de nieve de la portada, solo en Navidad (Snowfall, en ui/motion.tsx)
+
+   Cae el carril, que mide lo que el bloque: el 100 % es el alto de la portada.
+   El copo se mece dentro del carril. Con "movimiento reducido" no se pintan.
+   ========================================================================== */
+@keyframes snow-fall {
+  0% {
+    transform: translateY(-6%);
+    opacity: 0;
+  }
+  8% {
+    opacity: 1;
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+}
+@keyframes snow-sway {
+  from {
+    transform: translateX(-9px) rotate(-25deg);
+  }
+  to {
+    transform: translateX(9px) rotate(35deg);
+  }
+}

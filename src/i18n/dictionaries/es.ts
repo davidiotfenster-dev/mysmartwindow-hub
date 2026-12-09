@@ -348,6 +348,12 @@ const es = {
         'El C-WALL lleva un led ambiental RGB de 25 luces.',
         'Estamos en el Parque Tecnológico de Fuente Álamo, en Murcia.',
       ],
+      // Solo en Navidad (del 1 de diciembre al 6 de enero): el primero es el saludo
+      // con el que abre y el resto se mezclan con los de arriba.
+      christmasMessages: [
+        '¡Felices fiestas de parte de todo el equipo de IoT Fenster!',
+        '¿Te gusta mi gorro? Me lo han dejado hasta Reyes.',
+      ],
     },
   },
 

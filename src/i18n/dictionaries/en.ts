@@ -349,6 +349,12 @@ const en: Dictionary = {
         'The C-WALL has an ambient RGB LED with 25 lights.',
         'We are based at the Fuente Álamo Technology Park, in Murcia.',
       ],
+      // Solo en Navidad (del 1 de diciembre al 6 de enero): el primero es el saludo
+      // con el que abre y el resto se mezclan con los de arriba.
+      christmasMessages: [
+        'Happy holidays from all of us at IoT Fenster!',
+        'Like my hat? I get to keep it until January 6.',
+      ],
     },
   },
 
