@@ -193,6 +193,8 @@ function WindowMockup({ reduced, dict, onExplode }: { reduced: boolean; dict: Di
   const appBlindClip = useTransform(cover, (value) => `inset(0 0 ${100 - value}% 0)`)
   const travel = useRef<AnimationPlaybackControls | null>(null)
   const [moving, setMoving] = useState(false)
+  /** Sentido del último recorrido: el Pulsar arranca en el contrario tras una parada. */
+  const lastDirection = useRef<'up' | 'down'>('up')
   /** En Navidad la ventana da a un paisaje nevado; cambia con la persiana aún bajada. */
   const christmas = useChristmas()
 
@@ -202,8 +204,15 @@ function WindowMockup({ reduced, dict, onExplode }: { reduced: boolean; dict: Di
   const [countdown, setCountdown] = useState(3)
   const [exploding, setExploding] = useState(false)
 
-  const checkEasterEgg = useCallback(() => {
+  /**
+   * Devuelve true si el motor está "sobrecalentado" y no hay que mover nada.
+   * Solo cuentan los recorridos (subir o bajar): parar no suma, porque con el
+   * Pulsar en secuencia cada recorrido lleva su parada y saltaría al doble de
+   * rápido. Siguen siendo ocho recorridos.
+   */
+  const checkEasterEgg = useCallback((counts = true) => {
     if (overheated || exploding) return true
+    if (!counts) return false
     clickCount.current += 1
     if (clickCount.current >= 8) {
       setOverheated(true)
@@ -240,6 +249,8 @@ function WindowMockup({ reduced, dict, onExplode }: { reduced: boolean; dict: Di
     (to: number) => {
       if (checkEasterEgg()) return
       travel.current?.stop()
+      const from = cover.get()
+      if (to !== from) lastDirection.current = to > from ? 'down' : 'up'
       if (reduced) {
         cover.set(to)
         return
@@ -255,7 +266,7 @@ function WindowMockup({ reduced, dict, onExplode }: { reduced: boolean; dict: Di
   )
 
   const halt = useCallback(() => {
-    if (checkEasterEgg()) return
+    if (checkEasterEgg(false)) return
     travel.current?.stop()
     setMoving(false)
   }, [checkEasterEgg])
@@ -269,8 +280,22 @@ function WindowMockup({ reduced, dict, onExplode }: { reduced: boolean; dict: Di
     }
   }, [move])
 
-  const toggle = () =>
-    move(cover.get() > (BLIND_CLOSED + BLIND_OPEN) / 2 ? BLIND_OPEN : BLIND_CLOSED)
+  /**
+   * El Pulsar funciona como el de verdad, con un solo botón y en secuencia: una
+   * pulsación baja, la siguiente para y la siguiente sube (bajar, parar, subir,
+   * parar...). En marcha, pulsar siempre para. Parado, arranca en el sentido
+   * contrario al último recorrido, salvo en los topes, donde solo cabe uno.
+   */
+  const toggle = () => {
+    if (moving) {
+      halt()
+      return
+    }
+    const position = cover.get()
+    if (position >= BLIND_CLOSED - 0.5) move(BLIND_OPEN)
+    else if (position <= BLIND_OPEN + 0.5) move(BLIND_CLOSED)
+    else move(lastDirection.current === 'down' ? BLIND_OPEN : BLIND_CLOSED)
+  }
 
   return (
     <>
