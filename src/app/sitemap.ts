@@ -3,6 +3,15 @@ import { locales, localeMeta, type Locale } from '@/i18n/config'
 import { getLegalPages, getNews, getResources, getVisibleDevices } from '@/lib/content'
 import { SITE_URL } from '@/lib/seo'
 
+/**
+ * Se genera en cada petición, nunca al compilar. La imagen de Docker se
+ * compila sin CMS, y sin esto el sitemap se quedaba para siempre con los datos
+ * de respaldo de src/data: faltaban las noticias, recursos y fichas creadas en
+ * el CMS. No cuesta nada: las consultas al CMS siguen en la cache de datos
+ * (una hora, etiqueta `cms`), así que esto solo rehace el XML.
+ */
+export const dynamic = 'force-dynamic'
+
 const staticPaths = [
   '',
   '/recursos',
