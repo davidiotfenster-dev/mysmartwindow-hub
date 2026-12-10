@@ -1,5 +1,4 @@
 import type { Metadata } from 'next'
-import Image from 'next/image'
 import {
   ArrowRight,
   BadgeCheck,
@@ -18,7 +17,17 @@ import { PageHeader } from '@/components/layout/PageHeader'
 import { GradientTitle } from '@/components/ui/GradientTitle'
 import { JsonLd } from '@/components/seo/JsonLd'
 import { ButtonLink, Section, SectionHeading } from '@/components/ui/primitives'
-import { Stagger, StaggerItem } from '@/components/ui/motion'
+import { Reveal, Stagger, StaggerItem } from '@/components/ui/motion'
+import {
+  AccentCard,
+  ColorIcon,
+  CtaBand,
+  PhotoFrame,
+  SectionLabel,
+  TONE_ORDER,
+  toneText,
+} from '@/components/ui/lively'
+import { cn } from '@/lib/utils'
 import { getDictionary } from '@/i18n'
 import { localeMeta, type Locale } from '@/i18n/config'
 import { routes } from '@/lib/navigation'
@@ -116,9 +125,7 @@ export default async function ConsultingPage({ params }: { params: Promise<{ loc
 
       <Section>
         <div className="mx-auto max-w-3xl text-center">
-          <p className="text-[0.72rem] font-semibold uppercase tracking-[0.14em] text-brand-500">
-            {page.lead}
-          </p>
+          <SectionLabel tone="brand">{page.lead}</SectionLabel>
           <h2 className="mt-3 font-display text-2xl font-bold sm:text-3xl">{page.leadTitle}</h2>
           <p className="mt-5 text-[1rem] leading-relaxed text-fg-muted">{page.leadText}</p>
         </div>
@@ -128,17 +135,20 @@ export default async function ConsultingPage({ params }: { params: Promise<{ loc
         <SectionHeading title={page.servicesTitle} align="center" />
 
         <Stagger className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {services.map(({ key, icon: Icon, title, description }) => (
-            <StaggerItem key={key} className="h-full">
-              <div className="flex h-full flex-col rounded-3xl border border-line bg-bg-elevated/60 p-7">
-                <span className="grid h-10 w-10 place-items-center rounded-full bg-brand-500/10 text-brand-500">
-                  <Icon className="h-4.5 w-4.5" strokeWidth={2.2} />
-                </span>
-                <h3 className="mt-5 font-display text-lg font-bold">{title}</h3>
-                <p className="mt-2.5 text-[0.88rem] leading-relaxed text-fg-muted">{description}</p>
-              </div>
-            </StaggerItem>
-          ))}
+          {services.map(({ key, icon: Icon, title, description }, i) => {
+            const tone = TONE_ORDER[i % TONE_ORDER.length]
+            return (
+              <StaggerItem key={key} className="h-full">
+                <AccentCard tone={tone}>
+                  <ColorIcon tone={tone}>
+                    <Icon className="h-5 w-5" strokeWidth={2} />
+                  </ColorIcon>
+                  <h3 className="mt-5 font-display text-lg font-bold">{title}</h3>
+                  <p className="mt-2.5 text-[0.88rem] leading-relaxed text-fg-muted">{description}</p>
+                </AccentCard>
+              </StaggerItem>
+            )
+          })}
         </Stagger>
       </Section>
 
@@ -146,31 +156,35 @@ export default async function ConsultingPage({ params }: { params: Promise<{ loc
       <Section className="border-t border-line">
         <SectionHeading title={page.processTitle} subtitle={page.processSubtitle} align="center" />
         <ol className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {page.steps.map((step, i) => (
-            <li key={step.title} className="relative rounded-3xl border border-line bg-bg-elevated/60 p-7">
-              <span className="font-display text-3xl font-bold text-brand-500/80">
-                {String(i + 1).padStart(2, '0')}
-              </span>
-              <h3 className="mt-3 font-display text-lg font-bold">{step.title}</h3>
-              <p className="mt-2.5 text-[0.88rem] leading-relaxed text-fg-muted">{step.description}</p>
-            </li>
-          ))}
+          {page.steps.map((step, i) => {
+            const tone = TONE_ORDER[i % TONE_ORDER.length]
+            return (
+              <AccentCard as="li" key={step.title} tone={tone}>
+                <span className={cn('font-display text-4xl font-bold', toneText(tone))}>
+                  {String(i + 1).padStart(2, '0')}
+                </span>
+                <h3 className="mt-3 font-display text-lg font-bold">{step.title}</h3>
+                <p className="mt-2.5 text-[0.88rem] leading-relaxed text-fg-muted">{step.description}</p>
+              </AccentCard>
+            )
+          })}
         </ol>
       </Section>
 
       <Section className="border-t border-line">
         <div className="grid gap-10 lg:grid-cols-2 lg:items-center lg:gap-16">
-          <div className="relative aspect-[4/3] overflow-hidden rounded-3xl border border-line">
-            <Image
+          <Reveal direction="right">
+            <PhotoFrame
               src="/paginas/consultoria-iot.jpg"
               alt={dict.consulting.title}
-              fill
-              sizes="(max-width: 1024px) 100vw, 32rem"
-              className="object-cover"
+              chips={[
+                { icon: <Compass className="h-3.5 w-3.5" />, label: page.services.needs.title },
+                { icon: <Target className="h-3.5 w-3.5" />, label: page.services.goals.title },
+              ]}
             />
-          </div>
+          </Reveal>
 
-          <div>
+          <div className="border-l-4 border-[#e3965a] pl-6 sm:pl-8">
             <h2 className="font-display text-2xl font-bold sm:text-3xl">{page.aboutTitle}</h2>
             <p className="mt-5 text-[0.95rem] leading-relaxed text-fg-muted">{page.aboutText}</p>
             <h3 className="mt-8 font-display text-lg font-bold">{page.precisionTitle}</h3>
@@ -180,7 +194,7 @@ export default async function ConsultingPage({ params }: { params: Promise<{ loc
       </Section>
 
       <Section className="border-t border-line bg-bg-subtle">
-        <div className="mx-auto max-w-3xl">
+        <div className="mx-auto max-w-3xl border-l-4 border-brand-500 pl-6 sm:pl-8">
           <h2 className="font-display text-2xl font-bold sm:text-3xl">{page.closingTitle}</h2>
           <p className="mt-5 text-[0.95rem] leading-relaxed text-fg-muted">{page.closingText}</p>
         </div>
@@ -192,16 +206,19 @@ export default async function ConsultingPage({ params }: { params: Promise<{ loc
         <div className="mt-12 grid gap-5 sm:grid-cols-2">
           {page.why.map((item, i) => {
             const Icon = whyIcons[i] ?? BadgeCheck
+            const tone = TONE_ORDER[i % TONE_ORDER.length]
             return (
-              <div key={item.title} className="flex gap-4 rounded-3xl border border-line bg-bg-elevated/60 p-7">
-                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-brand-500/10 text-brand-500">
-                  <Icon className="h-4.5 w-4.5" strokeWidth={2.2} />
-                </span>
-                <div>
-                  <h3 className="font-display text-lg font-bold">{item.title}</h3>
-                  <p className="mt-2 text-[0.88rem] leading-relaxed text-fg-muted">{item.description}</p>
+              <AccentCard key={item.title} tone={tone}>
+                <div className="flex gap-4">
+                  <ColorIcon tone={tone}>
+                    <Icon className="h-5 w-5" strokeWidth={2} />
+                  </ColorIcon>
+                  <div>
+                    <h3 className="font-display text-lg font-bold">{item.title}</h3>
+                    <p className="mt-2 text-[0.88rem] leading-relaxed text-fg-muted">{item.description}</p>
+                  </div>
                 </div>
-              </div>
+              </AccentCard>
             )
           })}
         </div>
@@ -221,9 +238,9 @@ export default async function ConsultingPage({ params }: { params: Promise<{ loc
       <Section className="border-t border-line bg-bg-subtle">
         <div className="mx-auto max-w-3xl">
           <h2 className="font-display text-2xl font-bold sm:text-3xl">{page.faqTitle}</h2>
-          <div className="mt-8 divide-y divide-line rounded-3xl border border-line bg-bg-elevated/60">
+          <div className="mt-8 divide-y divide-line overflow-hidden rounded-3xl border border-brand-500/30 bg-bg-elevated/60">
             {page.faq.map((item, i) => (
-              <details key={item.q} className="group px-6 py-5" open={i === 0}>
+              <details key={item.q} className="group border-l-4 border-transparent px-6 py-5 transition-colors open:border-brand-500 open:bg-brand-500/5" open={i === 0}>
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-display font-bold [&::-webkit-details-marker]:hidden">
                   <h3 className="text-[1rem]">{item.q}</h3>
                   <ChevronDown className="h-4 w-4 shrink-0 text-fg-subtle transition-transform group-open:rotate-180" />
@@ -235,22 +252,12 @@ export default async function ConsultingPage({ params }: { params: Promise<{ loc
         </div>
       </Section>
 
-      <Section>
-        <div className="relative overflow-hidden rounded-3xl border border-brand-500/25 bg-brand-500/6 px-7 py-12 text-center sm:px-12">
-          <h2 className="mx-auto max-w-2xl font-display text-2xl font-bold sm:text-3xl">
-            {dict.consulting.ctaTitle}
-          </h2>
-          <p className="mx-auto mt-4 max-w-xl text-[0.95rem] leading-relaxed text-fg-muted">
-            {dict.consulting.ctaText}
-          </p>
-          <div className="mt-8">
-            <ButtonLink href={routes.contacto(locale)} size="lg">
-              {dict.engineering.ctaButton}
-              <ArrowRight className="h-4 w-4" />
-            </ButtonLink>
-          </div>
-        </div>
-      </Section>
+      <CtaBand
+        title={dict.consulting.ctaTitle}
+        text={dict.consulting.ctaText}
+        href={routes.contacto(locale)}
+        label={dict.engineering.ctaButton}
+      />
     </>
   )
 }
