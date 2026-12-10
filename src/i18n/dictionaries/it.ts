@@ -439,7 +439,7 @@ const it: Dictionary = {
       'Scarica gratis l’app MySmartWindow per iOS e Android: alza e abbassa le tapparelle ovunque tu sia, ricevi avvisi in tempo reale e usala con Alexa e Google Home.',
     subtitle:
       'L’app proprietaria di IoT Fenster per controllare tapparelle, sensori e allarmi da qualsiasi luogo, con il gemello digitale di ogni finestra sempre a portata di mano.',
-    downloadTitle: 'Scaricala gratis',
+    downloadTitle: 'Scaricala gratis per iPhone e Android',
     manualButton: 'Manuale d’uso dell’app',
     appStore: 'App Store',
     googlePlay: 'Google Play',

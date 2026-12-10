@@ -66,7 +66,10 @@ export async function generateMetadata({
   const base = resource.title[locale]
   const mentionsDevice = base.toLowerCase().includes(device.name.toLowerCase())
   const deviceBit = device.id === 'general' || mentionsDevice ? '' : `${device.name} · `
-  const generatedTitle = `${base} — ${deviceBit}${typeLabel}`
+  // Igual con el tipo: "Manual de Connect EVO — Manual" repetia la palabra.
+  const mentionsType = base.toLowerCase().includes(typeLabel.toLowerCase())
+  const suffix = `${deviceBit}${mentionsType ? '' : typeLabel}`.replace(/ · $/, '')
+  const generatedTitle = suffix ? `${base} — ${suffix}` : base
 
   // `||`, no `??`: cuando el recurso no tiene resumen en el CMS el campo llega
   // como cadena vacía, no como nulo, y con `??` la página se quedaba sin

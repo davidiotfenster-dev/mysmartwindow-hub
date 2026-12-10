@@ -439,7 +439,7 @@ const en: Dictionary = {
       'Download the free MySmartWindow app for iOS and Android: raise and lower your shutters from anywhere, get real-time alerts and use it with Alexa and Google Home.',
     subtitle:
       'IoT Fenster’s own app to control your shutters, sensors and alarms from anywhere, with every window’s digital twin always at hand.',
-    downloadTitle: 'Download it for free',
+    downloadTitle: 'Download it for free on iPhone and Android',
     manualButton: 'App user manual',
     appStore: 'App Store',
     googlePlay: 'Google Play',
