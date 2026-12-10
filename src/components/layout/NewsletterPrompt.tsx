@@ -166,7 +166,9 @@ export function NewsletterPrompt({
           exit={{ opacity: 0, y: 20, scale: 0.98 }}
           transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
         >
-          <div className="glass relative overflow-hidden rounded-3xl p-5 shadow-2xl sm:p-6">
+          {/* Fondo opaco, no "glass": encima del pie oscuro se transparentaban
+              los iconos y el texto de detrás. */}
+          <div className="relative overflow-hidden rounded-3xl border border-line bg-bg-elevated p-5 shadow-2xl sm:p-6">
             {/* Brillo de marca de fondo */}
             <div
               className="pointer-events-none absolute -right-16 -top-16 h-40 w-40 rounded-full bg-brand-500/20 blur-3xl"
