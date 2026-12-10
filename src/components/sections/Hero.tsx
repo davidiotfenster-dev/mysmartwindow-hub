@@ -337,8 +337,8 @@ function WindowMockup({ reduced, dict, onExplode }: { reduced: boolean; dict: Di
           </>
         )}
 
-        {/* Marco / cruceta */}
-        <div className="absolute inset-0" aria-hidden="true">
+        {/* Marco / cruceta. Sin eventos de ratón: en Navidad se puede pinchar al muñeco de detrás */}
+        <div className="pointer-events-none absolute inset-0" aria-hidden="true">
           <div className="absolute left-1/2 top-0 h-full w-1 -translate-x-1/2 bg-ink-700/70" />
           <div className="absolute left-0 top-1/2 h-1 w-full -translate-y-1/2 bg-ink-700/70" />
         </div>
