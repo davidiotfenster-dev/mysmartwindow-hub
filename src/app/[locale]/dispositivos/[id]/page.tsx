@@ -222,7 +222,7 @@ export default async function DevicePage({
               />
 
               {/* Resumen de material disponible */}
-              <div className="relative overflow-hidden rounded-3xl border border-line bg-bg-elevated/60 p-7">
+              <div className="relative overflow-hidden rounded-3xl border border-brand-500/35 border-t-4 border-t-brand-500 bg-bg-elevated/60 p-7">
                 {!device.photo && (
                   <LogoMark className="pointer-events-none absolute -right-6 -top-4 h-28 w-28 text-brand-500/6" />
                 )}
@@ -279,7 +279,7 @@ export default async function DevicePage({
                 <Link
                   key={variant.id}
                   href={routes.dispositivo(locale, variant.id)}
-                  className="group rounded-2xl border border-line bg-bg-elevated/60 p-5 transition-all hover:-translate-y-1 hover:border-brand-500/40"
+                  className="group rounded-2xl border border-brand-500/30 bg-gradient-to-br from-brand-500/10 to-bg-elevated/60 to-60% p-5 transition-all hover:-translate-y-1 hover:border-brand-500/80"
                 >
                   <p className="font-display text-lg font-bold transition-colors group-hover:text-brand-500">
                     {variant.name}
@@ -356,7 +356,7 @@ export default async function DevicePage({
             <Link
               key={other.id}
               href={routes.dispositivo(locale, other.id)}
-              className="group rounded-2xl border border-line bg-bg-elevated/60 p-5 transition-all hover:-translate-y-1 hover:border-brand-500/40"
+              className="group rounded-2xl border border-brand-500/30 bg-gradient-to-br from-brand-500/10 to-bg-elevated/60 to-60% p-5 transition-all hover:-translate-y-1 hover:border-brand-500/80"
             >
               <p className="font-display text-lg font-bold transition-colors group-hover:text-brand-500">
                 {other.name}

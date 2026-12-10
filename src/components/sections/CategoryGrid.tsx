@@ -4,6 +4,7 @@ import { ArrowUpRight } from 'lucide-react'
 import { Section, SectionHeading, Badge } from '@/components/ui/primitives'
 import { Icon } from '@/components/ui/Icon'
 import { Stagger, StaggerItem } from '@/components/ui/motion'
+import { ColorIcon, TONE_ORDER } from '@/components/ui/lively'
 import { resourceTypeMeta } from '@/data/taxonomy'
 import { countByCategory, getCategories } from '@/lib/content'
 import { routes } from '@/lib/navigation'
@@ -29,7 +30,7 @@ export async function CategoryGrid({ locale, dict }: { locale: Locale; dict: Dic
         {categories
           // Los vídeos viven en su sección: una categoría que solo los tenía queda vacía en Recursos.
           .filter((c) => (counts[c.id]?.manual ?? 0) + (counts[c.id]?.tarjeta ?? 0) > 0)
-          .map((category) => {
+          .map((category, index) => {
           const count = counts[category.id] ?? { manual: 0, video: 0, tarjeta: 0, total: 0 }
 
           return (
@@ -45,9 +46,9 @@ export async function CategoryGrid({ locale, dict }: { locale: Locale; dict: Dic
                 />
 
                 <div className="relative flex items-start justify-between gap-4">
-                  <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-brand-500/10 text-brand-500 transition-all duration-400 group-hover:bg-brand-500 group-hover:text-white">
-                    <Icon name={category.icon} className="h-5.5 w-5.5" />
-                  </span>
+                  <ColorIcon tone={TONE_ORDER[index % TONE_ORDER.length]} size="lg">
+                    <Icon name={category.icon} className="h-6 w-6" />
+                  </ColorIcon>
                   <ArrowUpRight className="h-5 w-5 shrink-0 text-fg-subtle transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-brand-500" />
                 </div>
 
