@@ -13,8 +13,9 @@ export const runtime = 'nodejs'
  * CMS (tipo "Mensaje de contacto"), donde se ve en el panel aunque el correo
  * falle.
  *
- * Los asuntos de soporte y documentacion van al correo de soporte y el resto al
- * comercial; ambos se editan en el CMS (Ajustes del sitio), sin desplegar. El
+ * Los asuntos de soporte y documentacion van al buzon de soporte y el resto al
+ * comercial (ver recipientFor); se editan en el CMS (Ajustes del sitio), sin
+ * desplegar. El
  * correo lleva Reply-To con el email de quien escribe, asi que basta con
  * contestarlo.
  *

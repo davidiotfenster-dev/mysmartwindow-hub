@@ -247,6 +247,8 @@ Aquí también se configura el contacto de la web:
 | --- | --- |
 | `salesEmail` | El correo que se muestra en "Consulta comercial" (precios, catálogo, disponibilidad). Por defecto `info@iotfenster.com`. |
 | `supportEmail` | El correo que se muestra en "Soporte técnico" (incidencias de dispositivos ya instalados). Por defecto `soporte@iotfenster.com`. |
+| `salesNotifyEmail` | Opcional. Buzón que **recibe** los avisos comerciales y de la newsletter. No se muestra en la web. Si está vacío, los avisos van a `salesEmail`. |
+| `supportNotifyEmail` | Opcional. Buzón que **recibe** los avisos de soporte y documentación. No se muestra en la web. Si está vacío, los avisos van a `supportEmail`. |
 | `whatsappNumber` | El número de WhatsApp Business, solo dígitos con prefijo de país (ej. `34600111222`, sin `+` ni espacios). Es **el mismo número** para comercial y soporte. |
 | `salesWhatsappMessage` | El mensaje que sale precargado al pulsar "Consulta comercial" por WhatsApp. Traducible. |
 | `supportWhatsappMessage` | El mensaje que sale precargado al pulsar "Soporte / incidencias" por WhatsApp. Traducible. |
@@ -257,9 +259,12 @@ que cada mensaje deje claro de qué trata (uno habla de precios, el otro de
 una incidencia). Si `whatsappNumber` está vacío, el botón de WhatsApp
 sencillamente no aparece en la web.
 
-`salesEmail` y `supportEmail` son además **a dónde llegan los mensajes del
-formulario de contacto**: los de soporte y documentación van al de soporte, y
-los comerciales y "otro" al comercial. Un cambio aquí vale para el siguiente
+**A dónde llegan los mensajes del formulario de contacto**: los de soporte y
+documentación van al buzón de soporte, y los comerciales, "otro" y las altas
+de la newsletter al comercial. Para cada uno manda el campo de avisos
+(`salesNotifyEmail` / `supportNotifyEmail`); si está vacío, se usa el correo
+público (`salesEmail` / `supportEmail`). Así se puede enseñar `info@` en la web
+y recibir los avisos en otro buzón. Un cambio aquí vale para el siguiente
 mensaje, sin esperar ni desplegar nada.
 
 ---
