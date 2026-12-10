@@ -1,11 +1,11 @@
 'use client'
 
 import { motion } from 'framer-motion'
-import { ArrowUpRight, Plus } from 'lucide-react'
+import { ArrowUpRight, Headset, Plus } from 'lucide-react'
 import Link from 'next/link'
 import { useState } from 'react'
 
-import { Section, SectionHeading, ButtonLink } from '@/components/ui/primitives'
+import { Section, SectionHeading } from '@/components/ui/primitives'
 import type { FaqItem } from '@/data/faq'
 import { routes } from '@/lib/navigation'
 import { cn } from '@/lib/utils'
@@ -32,23 +32,42 @@ export function Faq({
             title={dict.faq.title}
             subtitle={dict.faq.subtitle}
           />
-          <div className="mt-8 rounded-3xl border border-brand-500/35 border-l-4 border-l-brand-500 bg-brand-500/6 p-6">
-            <p className="font-display text-lg font-bold">{dict.faq.stillNeedHelp}</p>
-            <p className="mt-2 text-[0.86rem] leading-relaxed text-fg-muted">
+          {/* Bloque a todo color: es la salida de quien no encuentra su pregunta */}
+          <div className="relative mt-8 overflow-hidden rounded-3xl bg-gradient-to-br from-brand-800 via-brand-600 to-signal-600 p-7 text-white shadow-[0_30px_70px_-34px_rgb(0_151_178/0.8)]">
+            <span
+              className="pointer-events-none absolute -right-12 -top-14 h-44 w-44 rounded-full bg-signal-400/35 blur-3xl"
+              aria-hidden="true"
+            />
+            <span className="relative grid h-11 w-11 place-items-center rounded-2xl bg-white/15">
+              <Headset className="h-5 w-5" strokeWidth={2} />
+            </span>
+            <p className="relative mt-4 font-display text-xl font-bold">{dict.faq.stillNeedHelp}</p>
+            <p className="relative mt-2 text-[0.88rem] leading-relaxed text-white/85">
               {dict.contact.subtitle}
             </p>
-            <ButtonLink href={routes.contacto(locale)} size="sm" className="mt-5">
+            <Link
+              href={routes.contacto(locale)}
+              className="relative mt-5 inline-flex h-10 items-center gap-2 rounded-full bg-white px-5 text-[0.84rem] font-bold text-brand-700 transition-transform hover:-translate-y-0.5"
+            >
               {dict.faq.contactUs}
               <ArrowUpRight className="h-3.5 w-3.5" />
-            </ButtonLink>
+            </Link>
           </div>
         </div>
 
-        <ul className="divide-y divide-[var(--border)] border-y border-line">
+        <ul className="space-y-3">
           {faqs.map((item) => {
             const isOpen = open === item.id
             return (
-              <li key={item.id}>
+              <li
+                key={item.id}
+                className={cn(
+                  'rounded-2xl border border-l-4 pl-5 transition-colors duration-300',
+                  isOpen
+                    ? 'border-brand-500/40 border-l-brand-500 bg-brand-500/8'
+                    : 'border-line border-l-brand-500/30 bg-bg-elevated/50 hover:border-l-brand-500'
+                )}
+              >
                 <h3>
                   <button
                     type="button"
