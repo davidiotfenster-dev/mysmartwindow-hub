@@ -480,6 +480,8 @@ const es = {
 
   contactChannels: {
     eyebrow: 'Contacto directo',
+    /** Texto para lectores de pantalla del botón con el teléfono. */
+    callLabel: 'Llamar al {phone}',
     sales: {
       title: 'Consulta comercial',
       description: 'Precios, catálogo y disponibilidad para tu proyecto.',
