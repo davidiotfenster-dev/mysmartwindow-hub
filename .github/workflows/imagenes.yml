@@ -1,0 +1,86 @@
+# Construye las imágenes de Docker de la web y del CMS en GitHub y las publica
+# en GHCR (ghcr.io). El servidor ya no construye nada: solo las descarga y las
+# arranca (ver DESPLIEGUE-EC2.md, apartado 6).
+#
+# Por qué: construir en la EC2 (3,8 GB de RAM, sin swap) la dejó sin memoria y
+# dos horas caída el 2026-12-09. Las máquinas de GitHub tienen RAM de sobra, y
+# si un build falla (p. ej. un package-lock que no cuadra con el npm 10 de la
+# imagen) falla aquí, sin tocar la web en vivo.
+#
+# Cada imagen sale con dos etiquetas:
+#   - latest       la que descarga el servidor por defecto
+#   - sha-<commit> para volver a una versión concreta si algo sale mal
+name: Imágenes Docker
+
+on:
+  push:
+    branches: [main]
+  # Botón "Run workflow" en la pestaña Actions, por si hace falta rehacerlas
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+# Si llegan dos push seguidos, el segundo espera al primero en vez de pisarlo:
+# "latest" acaba siempre siendo el último commit.
+concurrency:
+  group: imagenes-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  imagen:
+    name: ${{ matrix.servicio }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - servicio: web
+            contexto: .
+          - servicio: cms
+            contexto: ./cms
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: docker/setup-buildx-action@v3
+
+      - name: Entrar en GHCR
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Etiquetas
+        id: meta
+        uses: docker/metadata-action@v5
+        with:
+          images: ghcr.io/${{ github.repository_owner }}/mysmartwindow-hub-${{ matrix.servicio }}
+          tags: |
+            type=raw,value=latest,enable={{is_default_branch}}
+            type=sha,prefix=sha-,format=short
+
+      - name: Construir y publicar
+        uses: docker/build-push-action@v6
+        with:
+          context: ${{ matrix.contexto }}
+          push: true
+          # La EC2 es x86_64
+          platforms: linux/amd64
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+          # Solo los usa la web (el Dockerfile del CMS no declara ARG).
+          # NEXT_PUBLIC_* se incrusta al compilar: el dominio va fijo, igual
+          # que en docker-compose.yml; el ID de Google Analytics sale de la
+          # variable del repositorio NEXT_PUBLIC_GA_ID (Settings → Secrets
+          # and variables → Actions → Variables). Vacía = sin GA4.
+          build-args: |
+            NEXT_PUBLIC_SITE_URL=https://www.iotfenster.com
+            NEXT_PUBLIC_GA_ID=${{ vars.NEXT_PUBLIC_GA_ID }}
+          # Caché entre construcciones en la propia caché de GitHub: si no
+          # cambian las dependencias, el npm ci no se repite.
+          cache-from: type=gha,scope=${{ matrix.servicio }}
+          cache-to: type=gha,mode=max,scope=${{ matrix.servicio }}

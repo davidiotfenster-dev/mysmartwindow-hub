@@ -90,6 +90,11 @@ Cuando el administrador ponga el dominio real, se cambia esa línea por
 `https://manuales.eldominio.com` y se vuelve a construir. Es el paso 6 de
 más abajo, cinco minutos.
 
+> Desde el 2026-12-10 las imágenes de producción las construye GitHub
+> Actions: el dominio que cuenta es el de `build-args` en
+> `.github/workflows/imagenes.yml` (ahora `https://www.iotfenster.com`).
+> El de `docker-compose.yml` solo vale para construir en local.
+
 `STRAPI_URL` ya viene bien puesta (`http://cms:1337`, el nombre interno del
 contenedor): no la toques.
 
@@ -181,45 +186,78 @@ italianos… todo eso se edita en `http://52.209.147.26:1337/admin` y **aparece
 solo**. El sitio relee el CMS cada hora, así que como mucho tardas ese rato en
 verlo. Si tienes prisa, ejecuta en el servidor `curl -X POST -H "x-revalidate-secret: $(sed -n 's/^REVALIDATE_SECRET=//p' /opt/iotfenster-web/.env)" http://127.0.0.1:3000/api/youtube` para vaciar la caché y sale al momento.
 
-### Cambios de código → tres líneas
+### Cambios de código → las imágenes las construye GitHub
 
-Cuando yo (o tú) toquemos el código y lo subamos a GitHub:
+El servidor **ya no construye nada**. Construir la web y el CMS en esta máquina
+(3,8 GB de RAM, sin swap) la dejó sin memoria y dos horas caída el 2026-12-09.
+Ahora:
+
+1. Subes el código a `main` en GitHub.
+2. GitHub Actions construye las dos imágenes (`.github/workflows/imagenes.yml`)
+   y las publica en `ghcr.io/davidiotfenster-dev/mysmartwindow-hub-web` y
+   `…-cms`. Tarda unos minutos; se sigue en la pestaña **Actions** del
+   repositorio. Si sale en rojo, no se despliega nada y la web sigue como
+   estaba.
+3. Cuando está en verde, en el servidor:
 
 ```bash
 cd /opt/iotfenster-web
 git pull
-docker compose up -d --build
+docker compose pull
+docker compose up -d
 ```
 
-Eso es todo. Tarda un par de minutos, y mientras construye **el sitio antiguo
-sigue en pie**: Docker sólo cambia el contenedor cuando la imagen nueva está
-lista. La caída real es de un par de segundos.
+`git pull` trae el `docker-compose.yml` y el `Caddyfile`; `pull` descarga las
+imágenes ya hechas (segundos, casi sin memoria); `up -d` cambia los
+contenedores. La caída real es de unos segundos. La web espera a que el CMS
+esté sano antes de arrancar, y si aun así leyera los datos de respaldo vacía
+su caché sola cuando vuelve el CMS: ya no hace falta vaciarla a mano.
+
+Si cambia el `Caddyfile`, además: `docker compose up -d --force-recreate caddy`.
+
+**Volver a la versión anterior** si algo sale mal: cada imagen se guarda
+también con la etiqueta `sha-<commit>` (los 7 primeros caracteres del commit,
+los ves en GitHub):
+
+```bash
+IMAGE_TAG=sha-1a2b3c4 docker compose up -d
+```
+
+y para volver a la última, `docker compose up -d` sin `IMAGE_TAG`.
+
+**Preparación, una sola vez:**
+
+- En GitHub → repositorio → Settings → Secrets and variables → Actions →
+  **Variables**, crea `NEXT_PUBLIC_GA_ID` con el ID de Google Analytics
+  (`G-…`). Se incrusta al construir la web; sin ella la web sale sin GA4.
+- El servidor tiene que poder descargar las imágenes. Si los paquetes de GHCR
+  son privados, crea en GitHub (Settings de tu usuario → Developer settings →
+  Personal access tokens → Tokens (classic)) un token con **solo**
+  `read:packages`, y en el servidor:
+
+  ```bash
+  docker login ghcr.io -u davidiotfenster-dev
+  ```
+
+  pegando el token como contraseña. Queda guardado; no hay que repetirlo
+  hasta que caduque el token.
+
+**Si GitHub Actions no estuviera disponible**, se puede seguir construyendo
+en el servidor como antes, pero por partes y mirando la memoria entre medias
+(`free -m`): `docker compose build cms`, luego `docker compose build web`,
+luego `docker compose up -d`.
 
 **Lo que NO se pierde al actualizar:** todo el contenido del CMS y las
 imágenes subidas. Viven en volúmenes de Docker (`strapi-data`,
-`strapi-uploads`), fuera de los contenedores. Puedes reconstruir las veces que
-quieras.
+`strapi-uploads`), fuera de los contenedores.
 
 **Lo único que sí borra los datos** es `docker compose down -v`. Esa `-v` es
 la que se lleva los volúmenes por delante. No la uses salvo que quieras
 empezar de cero a propósito.
 
-Si quieres ahorrarte recordar los comandos, créate un atajo en el servidor:
-
-```bash
-cat > /opt/iotfenster-web/actualizar.sh <<'EOF'
-#!/bin/sh
-cd /opt/iotfenster-web && git pull && docker compose up -d --build && sleep 5 &&
-curl -s -X POST -H "x-revalidate-secret: $(sed -n 's/^REVALIDATE_SECRET=//p' .env)" \
-  http://127.0.0.1:3000/api/youtube > /dev/null
-EOF
-chmod +x /opt/iotfenster-web/actualizar.sh
-```
-
-(El vaciado de caché pide la clave `REVALIDATE_SECRET` del `.env`; sin ella
-responde 401.)
-
-Y a partir de ahí, actualizar es `/opt/iotfenster-web/actualizar.sh`.
+**Espacio en disco:** las imágenes viejas se acumulan. De vez en cuando,
+`docker image prune -f` borra las que ya no usa ningún contenedor (no toca
+datos).
 
 ---
 
@@ -234,8 +272,10 @@ curl -s http://127.0.0.1:3000/sitemap.xml | head -5
 ```
 
 En el sitemap tiene que salir la dirección real del sitio. Si sale
-`localhost`, se construyó sin `NEXT_PUBLIC_SITE_URL`: corrige el
-`docker-compose.yml` (paso 3) y repite `docker compose up -d --build`.
+`localhost`, se construyó sin `NEXT_PUBLIC_SITE_URL`: la imagen que se usa en
+producción la construye GitHub, así que corrige el `build-args` de
+`.github/workflows/imagenes.yml` (y el de `docker-compose.yml`, para las
+construcciones en local), sube el cambio y despliega como en el paso 6.
 
 ---
 

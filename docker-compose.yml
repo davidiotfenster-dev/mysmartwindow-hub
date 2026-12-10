@@ -9,8 +9,17 @@
 #
 # El dominio real del sitio (NEXT_PUBLIC_SITE_URL) se incrusta al compilar la
 # imagen `web`: cambialo en el build-arg de abajo, no como variable de entorno.
+#
+# En produccion NO se construye aqui: GitHub Actions construye las dos imagenes
+# en cada push a main (.github/workflows/imagenes.yml) y el servidor solo las
+# descarga:
+#   docker compose pull && docker compose up -d
+# IMAGE_TAG elige la version (por defecto "latest"); para volver a una
+# anterior: IMAGE_TAG=sha-<commit> docker compose up -d
+# Los bloques `build:` siguen para construir en local (docker compose build).
 services:
   cms:
+    image: ghcr.io/davidiotfenster-dev/mysmartwindow-hub-cms:${IMAGE_TAG:-latest}
     build: ./cms
     restart: unless-stopped
     env_file: ./cms/.env
@@ -35,6 +44,7 @@ services:
       - '127.0.0.1:1337:1337'
 
   web:
+    image: ghcr.io/davidiotfenster-dev/mysmartwindow-hub-web:${IMAGE_TAG:-latest}
     build:
       context: .
       args:
