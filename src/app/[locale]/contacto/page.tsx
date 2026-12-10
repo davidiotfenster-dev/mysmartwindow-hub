@@ -1,6 +1,6 @@
 import { alternates } from '@/lib/seo'
 import type { Metadata } from 'next'
-import { ExternalLink, LifeBuoy, Linkedin, Mail, MessageCircle, Youtube } from 'lucide-react'
+import { ExternalLink, LifeBuoy, Linkedin, Mail, MessageCircle, Phone, Youtube } from 'lucide-react'
 
 import { PageHeader } from '@/components/layout/PageHeader'
 import { GradientTitle } from '@/components/ui/GradientTitle'
@@ -9,6 +9,7 @@ import { LogoMark } from '@/components/brand/Logo'
 import { EXTERNAL } from '@/lib/navigation'
 import { getDictionary } from '@/i18n'
 import { getSiteSettings } from '@/lib/content'
+import { formatPhone } from '@/lib/phone'
 import type { Locale } from '@/i18n/config'
 
 /**
@@ -41,6 +42,10 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
       ? `https://wa.me/${settings.whatsappNumber.replace(/\D/g, '')}?text=${encodeURIComponent(message)}`
       : undefined
   }
+
+  // Un solo teléfono para comercial y soporte (el mismo que WhatsApp): va en
+  // la tarjeta de la empresa en vez de repetirse en las dos de arriba.
+  const phone = formatPhone(settings.contactPhone)
 
   const channels = [
     {
@@ -138,15 +143,27 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
               <p className="relative mt-3 text-[0.88rem] leading-relaxed text-fg-muted">
                 {dict.footer.tagline}
               </p>
-              <a
-                href={EXTERNAL.corporate}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="relative mt-5 inline-flex items-center gap-1.5 text-[0.85rem] font-semibold text-brand-500 hover:text-brand-400"
-              >
-                www.iotfenster.com
-                <ExternalLink className="h-3.5 w-3.5" />
-              </a>
+              <div className="relative mt-5 flex flex-col items-start gap-4">
+                {phone && (
+                  <a
+                    href={phone.href}
+                    aria-label={dict.contactChannels.callLabel.replace('{phone}', phone.display)}
+                    className="inline-flex h-11 items-center gap-2 rounded-full border border-line bg-bg px-4 text-[0.85rem] font-semibold tabular-nums transition-colors hover:border-fg-subtle"
+                  >
+                    <Phone className="h-3.5 w-3.5" />
+                    {phone.display}
+                  </a>
+                )}
+                <a
+                  href={EXTERNAL.corporate}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 text-[0.85rem] font-semibold text-brand-500 hover:text-brand-400"
+                >
+                  www.iotfenster.com
+                  <ExternalLink className="h-3.5 w-3.5" />
+                </a>
+              </div>
             </div>
 
             <div className="rounded-3xl border border-line bg-bg-elevated/60 p-7">

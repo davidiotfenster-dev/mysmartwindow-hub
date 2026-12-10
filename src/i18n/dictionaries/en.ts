@@ -479,6 +479,7 @@ const en: Dictionary = {
 
   contactChannels: {
     eyebrow: 'Direct contact',
+    callLabel: 'Call {phone}',
     sales: {
       title: 'Sales inquiry',
       description: 'Pricing, catalog and availability for your project.',
