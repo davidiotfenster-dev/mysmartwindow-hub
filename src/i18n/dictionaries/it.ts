@@ -523,7 +523,7 @@ const it: Dictionary = {
     // Lo que ve Google en el resultado: el titulo de arriba es el H1 de la pagina
     metaTitle: 'Domotica per serramenti: cos’è e cosa automatizzare',
     metaDescription:
-      'Cos’è la domotica per serramenti, a cosa serve e come automatizzare finestre, porte, tapparelle e tende da sole dal telefono. Guida di IoT Fenster.',
+      'Cos’è la domotica per serramenti e cosa serve per avere finestre e tapparelle intelligenti: controllo dal telefono, orari, avvisi, Alexa e Google Home. Guida di IoT Fenster.',
     ctaTitle: 'Produci serramenti?',
     ctaText: 'Ti spieghiamo come integrare la nostra domotica in ciò che già produci.',
   },
@@ -670,7 +670,7 @@ const it: Dictionary = {
           'Permette di controllare i serramenti da dispositivi e applicazioni diversi.',
       },
     },
-    whatTitle: 'Che cos’è esattamente?',
+    whatTitle: 'Che cos’è la domotica per serramenti?',
     whatText:
       'La domotica per serramenti significa applicare sistemi automatizzati a ciò che chiude un’abitazione o un edificio: porte, finestre, tapparelle, tende o tende da sole. Permette di controllarli e gestirli in modo intelligente.',
     whatText2:
@@ -682,6 +682,26 @@ const it: Dictionary = {
     remoteText2:
       'Può inoltre integrare sensori che rilevano luce, temperatura, umidità o presenza, e attivano ciò che serve in base a quello di cui ciascuno ha bisogno.',
     devicesCta: 'Vedi i dispositivi',
+    smartTitle: 'Che cos’è una finestra intelligente?',
+    smartText:
+      'Una finestra intelligente è una finestra, o la tapparella o la tenda da sole che la accompagna, che si comanda senza toccarla: dal telefono, con la voce o in automatico. A renderla intelligente non è il vetro né il profilo, ma un controller che collega il suo motore alla rete WiFi di casa.',
+    smartText2:
+      'Con quel controller la finestra si programma a orari, avvisa di ciò che succede e si integra con assistenti come Alexa e Google Home o con servizi come IFTTT. È il lato più pratico della domotica per serramenti.',
+    stepsTitle: 'Cosa serve per avere tapparelle intelligenti?',
+    steps: {
+      motor: {
+        title: 'Un serramento motorizzato',
+        text: 'La tapparella, la finestra o la tenda da sole deve muoversi con un motore. È ciò che poi si controlla a distanza.',
+      },
+      controller: {
+        title: 'Un controller Connect',
+        text: 'Collega il motore alla WiFi di casa. Se vuoi anche un comando a parete, il C-WALL controlla uno o più serramenti senza prendere il telefono.',
+      },
+      app: {
+        title: 'L’app MySmartWindow',
+        text: 'Gratuita per iOS e Android: alzi e abbassi da qualsiasi luogo, programmi orari, ricevi avvisi e la colleghi ad Alexa e Google Home.',
+      },
+    },
   },
 
   /** Plantillas de metadatos que antes estaban escritas a mano en castellano. */

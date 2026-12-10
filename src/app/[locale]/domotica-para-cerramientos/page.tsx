@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import Image from 'next/image'
-import { ArrowRight, Lightbulb, Sparkles, Wifi } from 'lucide-react'
+import Link from 'next/link'
+import { ArrowRight, Cpu, Lightbulb, Smartphone, Sparkles, Wifi, Zap } from 'lucide-react'
 
 import { PageHeader } from '@/components/layout/PageHeader'
 import { GradientTitle } from '@/components/ui/GradientTitle'
@@ -50,6 +51,12 @@ export default async function HomeAutomationPage({
     { key: 'connectivity', icon: Wifi, ...page.pillars.connectivity },
   ] as const
 
+  const steps = [
+    { key: 'motor', icon: Zap, href: null, ...page.steps.motor },
+    { key: 'controller', icon: Cpu, href: routes.dispositivos(locale), ...page.steps.controller },
+    { key: 'app', icon: Smartphone, href: routes.app(locale), ...page.steps.app },
+  ] as const
+
   const crumbs = [
     { name: dict.nav.home, path: `/${locale}` },
     { name: dict.homeAutomation.title, path: `/${locale}/domotica-para-cerramientos` },
@@ -80,8 +87,21 @@ export default async function HomeAutomationPage({
     mainEntity: [
       {
         '@type': 'Question',
+        name: page.smartTitle,
+        acceptedAnswer: { '@type': 'Answer', text: `${page.smartText} ${page.smartText2}` },
+      },
+      {
+        '@type': 'Question',
         name: page.whatTitle,
         acceptedAnswer: { '@type': 'Answer', text: `${page.whatText} ${page.whatText2}` },
+      },
+      {
+        '@type': 'Question',
+        name: page.stepsTitle,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: steps.map((s) => `${s.title}: ${s.text}`).join(' '),
+        },
       },
       {
         '@type': 'Question',
@@ -101,7 +121,17 @@ export default async function HomeAutomationPage({
         subtitle={dict.homeAutomation.subtitle}
       />
 
+      {/* «Ventana inteligente» es como lo busca la gente; «domótica para
+          cerramientos» es como lo llama el sector. La pagina responde a las dos. */}
       <Section>
+        <div className="mx-auto max-w-3xl">
+          <h2 className="font-display text-2xl font-bold sm:text-3xl">{page.smartTitle}</h2>
+          <p className="mt-5 text-[0.98rem] leading-relaxed text-fg-muted">{page.smartText}</p>
+          <p className="mt-4 text-[0.98rem] leading-relaxed text-fg-muted">{page.smartText2}</p>
+        </div>
+      </Section>
+
+      <Section className="border-t border-line">
         <SectionHeading title={page.pillarsTitle} align="center" />
 
         <Stagger className="mt-12 grid gap-5 md:grid-cols-3">
@@ -127,6 +157,35 @@ export default async function HomeAutomationPage({
           <p className="mt-5 text-[0.98rem] leading-relaxed text-fg-muted">{page.whatText}</p>
           <p className="mt-4 text-[0.98rem] leading-relaxed text-fg-muted">{page.whatText2}</p>
         </div>
+      </Section>
+
+      <Section className="border-t border-line">
+        <SectionHeading title={page.stepsTitle} align="center" />
+
+        <ol className="mt-12 grid gap-5 md:grid-cols-3">
+          {steps.map(({ key, icon: Icon, title, text, href }, i) => (
+            <li key={key} className="flex h-full flex-col rounded-3xl border border-line bg-bg-elevated/60 p-7">
+              <div className="flex items-center gap-3">
+                <span className="grid h-10 w-10 place-items-center rounded-full bg-brand-500/10 text-brand-500">
+                  <Icon className="h-4.5 w-4.5" strokeWidth={2.2} />
+                </span>
+                <span className="text-[0.72rem] font-semibold uppercase tracking-[0.14em] text-fg-muted">
+                  {i + 1}
+                </span>
+              </div>
+              <h3 className="mt-5 font-display text-lg font-bold">
+                {href ? (
+                  <Link href={href} className="hover:text-brand-500">
+                    {title}
+                  </Link>
+                ) : (
+                  title
+                )}
+              </h3>
+              <p className="mt-2.5 text-[0.88rem] leading-relaxed text-fg-muted">{text}</p>
+            </li>
+          ))}
+        </ol>
       </Section>
 
       <Section className="border-t border-line">
