@@ -521,11 +521,11 @@ const es = {
   homeAutomation: {
     eyebrow: 'Domótica',
     title: 'Domótica para cerramientos',
-    subtitle: 'Qué es, para qué sirve y qué se puede automatizar en ventanas, puertas, persianas y toldos.',
+    subtitle: 'Qué son las ventanas y persianas inteligentes, para qué sirven y qué se puede automatizar en puertas, ventanas, persianas y toldos.',
     // Lo que ve Google en el resultado: el titulo de arriba es el H1 de la pagina
-    metaTitle: 'Domótica para cerramientos: qué es y qué automatizar',
+    metaTitle: 'Ventanas y persianas inteligentes: domótica para cerramientos',
     metaDescription:
-      'Qué es la domótica para cerramientos, para qué sirve y cómo automatizar ventanas, puertas, persianas y toldos desde el móvil. Guía de IoT Fenster.',
+      'Qué es una ventana inteligente y qué necesitas para tener persianas inteligentes: control desde el móvil, horarios, alertas, Alexa y Google Home. Guía de IoT Fenster.',
     ctaTitle: '¿Fabricas cerramientos?',
     ctaText: 'Te contamos cómo integrar nuestra domótica en lo que ya produces.',
   },
@@ -672,7 +672,7 @@ const es = {
           'Permite controlar los cerramientos desde distintos dispositivos y aplicaciones.',
       },
     },
-    whatTitle: '¿Qué es exactamente?',
+    whatTitle: '¿Qué es la domótica para cerramientos?',
     whatText:
       'La domótica para cerramientos es aplicar sistemas automatizados a los elementos que cierran una vivienda o un edificio: puertas, ventanas, persianas, cortinas o toldos. Permite controlarlos y gestionarlos de forma inteligente.',
     whatText2:
@@ -684,6 +684,26 @@ const es = {
     remoteText2:
       'Además puede incorporar sensores que detectan luz, temperatura, humedad o presencia, y activan lo que haga falta según lo que cada persona necesite.',
     devicesCta: 'Ver los dispositivos',
+    smartTitle: '¿Qué es una ventana inteligente?',
+    smartText:
+      'Una ventana inteligente es una ventana, o la persiana o el toldo que la acompaña, que se maneja sin tocarla: desde el móvil, con la voz o de forma automática. Lo que la hace inteligente no es el cristal ni el perfil, sino un controlador que conecta su motor a la red WiFi de casa.',
+    smartText2:
+      'Con ese controlador la ventana se programa por horarios, avisa de lo que pasa y se integra con asistentes como Alexa y Google Home o con servicios como IFTTT. Es la parte más práctica de la domótica para cerramientos.',
+    stepsTitle: '¿Qué necesitas para tener persianas inteligentes?',
+    steps: {
+      motor: {
+        title: 'Un cerramiento motorizado',
+        text: 'La persiana, la ventana o el toldo tiene que moverse con motor. Es lo que después se controla a distancia.',
+      },
+      controller: {
+        title: 'Un controlador Connect',
+        text: 'Conecta el motor a la WiFi de casa. Si además quieres un mando en la pared, el C-WALL controla uno o varios cerramientos sin sacar el móvil.',
+      },
+      app: {
+        title: 'La app MySmartWindow',
+        text: 'Gratis para iOS y Android: subes y bajas desde cualquier lugar, programas horarios, recibes alertas y la enlazas con Alexa y Google Home.',
+      },
+    },
   },
 
   /** Plantillas de metadatos que antes estaban escritas a mano en castellano. */

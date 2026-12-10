@@ -519,11 +519,11 @@ const en: Dictionary = {
   homeAutomation: {
     eyebrow: 'Home automation',
     title: 'Home automation for window and door systems',
-    subtitle: 'What it is, what it is for and what can be automated in windows, doors, blinds and awnings.',
+    subtitle: 'What smart windows and smart blinds are, what they are for and what can be automated in doors, windows, blinds and awnings.',
     // Lo que ve Google en el resultado: el titulo de arriba es el H1 de la pagina
-    metaTitle: 'Home automation for windows and doors: what to automate',
+    metaTitle: 'Smart windows and smart blinds: home automation guide',
     metaDescription:
-      'What home automation for windows, doors, blinds and awnings is, what it is for and how to control them from your phone. A guide by IoT Fenster.',
+      'What a smart window is and what you need for smart blinds and roller shutters: control from your phone, schedules, alerts, Alexa and Google Home. A guide by IoT Fenster.',
     ctaTitle: 'Do you manufacture window systems?',
     ctaText: 'We will show you how to build our automation into what you already produce.',
   },
@@ -670,7 +670,7 @@ const en: Dictionary = {
           'It lets you control window systems from different devices and applications.',
       },
     },
-    whatTitle: 'What exactly is it?',
+    whatTitle: 'What is home automation for window systems?',
     whatText:
       'Home automation for window systems means applying automated systems to whatever closes a home or a building: doors, windows, blinds, curtains or awnings. It lets you control and manage them intelligently.',
     whatText2:
@@ -682,6 +682,26 @@ const en: Dictionary = {
     remoteText2:
       'It can also take sensors that detect light, temperature, humidity or presence, and trigger whatever is needed according to what each person wants.',
     devicesCta: 'See the devices',
+    smartTitle: 'What is a smart window?',
+    smartText:
+      'A smart window is a window, or the blind, roller shutter or awning that goes with it, that you operate without touching it: from your phone, by voice or automatically. What makes it smart is not the glass or the frame, but a controller that connects its motor to your home WiFi.',
+    smartText2:
+      'With that controller the window runs on schedules, tells you what is happening and works with assistants such as Alexa and Google Home or with services such as IFTTT. It is the most practical side of home automation for window systems.',
+    stepsTitle: 'What do you need for smart blinds?',
+    steps: {
+      motor: {
+        title: 'A motorised window system',
+        text: 'The blind, window or awning has to be driven by a motor. That is what you then control remotely.',
+      },
+      controller: {
+        title: 'A Connect controller',
+        text: 'It connects the motor to your home WiFi. If you also want a wall switch, the C-WALL controls one or several window systems without reaching for your phone.',
+      },
+      app: {
+        title: 'The MySmartWindow app',
+        text: 'Free for iOS and Android: raise and lower from anywhere, set schedules, get alerts and link it to Alexa and Google Home.',
+      },
+    },
   },
 
   /** Plantillas de metadatos que antes estaban escritas a mano en castellano. */
