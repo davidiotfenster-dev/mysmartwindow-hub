@@ -88,6 +88,13 @@ services:
       # una y otra vez y gastar la cuota de la API de YouTube. La usa el aviso
       # (webhook) "Limpiarcache" del CMS, que va por dentro: http://web:3000.
       REVALIDATE_SECRET: ${REVALIDATE_SECRET:-}
+    # Las imagenes que Next ya ha reescalado y pasado a AVIF. Sin este volumen
+    # vivian dentro del contenedor y se perdian en cada despliegue: la primera
+    # visita a cada imagen esperaba 1-2 s a que se recodificara. Solo la
+    # carpeta de imagenes, no toda .next/cache: la cache de datos del CMS si
+    # debe empezar limpia en cada version.
+    volumes:
+      - next-image-cache:/app/.next/cache/images
     # Arranca cuando el CMS ya responde a su chequeo de salud (el HEALTHCHECK de
     # cms/Dockerfile), no solo cuando su contenedor existe. Si la web arrancaba
     # antes, las primeras paginas salian con los datos de respaldo y se
@@ -125,3 +132,4 @@ volumes:
   caddy-config:
   strapi-data:
   strapi-uploads:
+  next-image-cache:
