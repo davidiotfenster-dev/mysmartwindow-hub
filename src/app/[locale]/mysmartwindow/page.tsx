@@ -6,6 +6,7 @@ import { GradientTitle } from '@/components/ui/GradientTitle'
 import { JsonLd } from '@/components/seo/JsonLd'
 import { ButtonLink, Eyebrow, Section, SectionHeading } from '@/components/ui/primitives'
 import { ChevronRain, Stagger, StaggerItem } from '@/components/ui/motion'
+import { AccentCard, ColorIcon, CtaBand, TONE_ORDER } from '@/components/ui/lively'
 import { getDictionary } from '@/i18n'
 import type { Locale } from '@/i18n/config'
 import { EXTERNAL, routes } from '@/lib/navigation'
@@ -119,38 +120,31 @@ export default async function AppPage({
         <SectionHeading eyebrow={dict.app.eyebrow} title={dict.app.title} align="center" />
 
         <Stagger className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {features.map(({ Icon, data }) => (
-            <StaggerItem key={data.title} className="h-full">
-              <div className="flex h-full flex-col rounded-3xl border border-line bg-bg-elevated/60 p-7 transition-all duration-400 hover:-translate-y-1 hover:border-brand-500/40">
-                <span className="grid h-12 w-12 place-items-center rounded-2xl bg-brand-500/10 text-brand-500">
-                  <Icon className="h-5.5 w-5.5" strokeWidth={1.6} />
-                </span>
-                <h3 className="mt-5 font-display text-lg font-bold">{data.title}</h3>
-                <p className="mt-2.5 text-[0.88rem] leading-relaxed text-fg-muted">
-                  {data.description}
-                </p>
-              </div>
-            </StaggerItem>
-          ))}
+          {features.map(({ Icon, data }, i) => {
+            const tone = TONE_ORDER[i % TONE_ORDER.length]
+            return (
+              <StaggerItem key={data.title} className="h-full">
+                <AccentCard tone={tone}>
+                  <ColorIcon tone={tone} size="lg">
+                    <Icon className="h-6 w-6" strokeWidth={1.7} />
+                  </ColorIcon>
+                  <h3 className="mt-5 font-display text-lg font-bold">{data.title}</h3>
+                  <p className="mt-2.5 text-[0.88rem] leading-relaxed text-fg-muted">
+                    {data.description}
+                  </p>
+                </AccentCard>
+              </StaggerItem>
+            )
+          })}
         </Stagger>
       </Section>
 
-      <Section className="border-t border-line">
-        <div className="relative overflow-hidden rounded-3xl border border-brand-500/25 bg-brand-500/6 px-7 py-12 text-center sm:px-12">
-          <h2 className="mx-auto max-w-2xl font-display text-2xl font-bold sm:text-3xl">
-            {dict.app.ctaTitle}
-          </h2>
-          <p className="mx-auto mt-4 max-w-xl text-[0.95rem] leading-relaxed text-fg-muted">
-            {dict.app.ctaText}
-          </p>
-          <div className="mt-8">
-            <ButtonLink href={routes.dispositivos(locale)} size="lg">
-              {dict.app.ctaButton}
-              <ArrowRight className="h-4 w-4" />
-            </ButtonLink>
-          </div>
-        </div>
-      </Section>
+      <CtaBand
+        title={dict.app.ctaTitle}
+        text={dict.app.ctaText}
+        href={routes.dispositivos(locale)}
+        label={dict.app.ctaButton}
+      />
     </>
   )
 }

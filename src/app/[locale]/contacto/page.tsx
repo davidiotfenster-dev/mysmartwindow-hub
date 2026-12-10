@@ -71,7 +71,15 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
 
       <div className="container-page py-14 sm:py-20">
         <div className="grid gap-12 lg:grid-cols-[1.25fr_0.75fr] lg:gap-16">
-          <div className="rounded-3xl border border-line bg-bg-elevated/60 p-6 sm:p-9">
+          <div className="relative overflow-hidden rounded-3xl border border-brand-500/35 bg-bg-elevated/60 p-6 sm:p-9">
+            <span
+              className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-brand-300 via-brand-500 to-signal-600"
+              aria-hidden="true"
+            />
+            <span
+              className="pointer-events-none absolute -right-20 -top-20 h-56 w-56 rounded-full bg-brand-500/15 blur-3xl"
+              aria-hidden="true"
+            />
             <ContactForm dict={dict} locale={locale} />
           </div>
 
@@ -132,7 +140,7 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
               </div>
             ))}
 
-            <div className="relative overflow-hidden rounded-3xl border border-line bg-bg-elevated/60 p-7">
+            <div className="relative overflow-hidden rounded-3xl border border-signal-600/35 bg-bg-elevated/60 p-7">
               <LogoMark className="pointer-events-none absolute -right-5 -top-3 h-24 w-24 text-brand-500/8" />
               <h2 className="relative font-display text-xl font-bold">IoT Fenster</h2>
               <p className="relative mt-3 text-[0.88rem] leading-relaxed text-fg-muted">
@@ -149,7 +157,7 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
               </a>
             </div>
 
-            <div className="rounded-3xl border border-line bg-bg-elevated/60 p-7">
+            <div className="rounded-3xl border border-[#14b8a6]/40 bg-bg-elevated/60 p-7">
               <h2 className="font-display text-lg font-bold">{dict.footer.social}</h2>
               <div className="mt-4 flex gap-2">
                 <a

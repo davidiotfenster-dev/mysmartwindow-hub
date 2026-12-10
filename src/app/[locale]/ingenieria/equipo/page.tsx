@@ -1,12 +1,13 @@
 import type { Metadata } from 'next'
 import Image from 'next/image'
-import { ArrowRight, Linkedin } from 'lucide-react'
+import { Linkedin } from 'lucide-react'
 
 import { PageHeader } from '@/components/layout/PageHeader'
 import { GradientTitle } from '@/components/ui/GradientTitle'
 import { JsonLd } from '@/components/seo/JsonLd'
-import { ButtonLink, Section } from '@/components/ui/primitives'
+import { Section } from '@/components/ui/primitives'
 import { Stagger, StaggerItem } from '@/components/ui/motion'
+import { CtaBand } from '@/components/ui/lively'
 import { getDictionary } from '@/i18n'
 import type { Locale } from '@/i18n/config'
 import { routes } from '@/lib/navigation'
@@ -75,7 +76,7 @@ export default async function TeamPage({ params }: { params: Promise<{ locale: L
             <StaggerItem key={member.id} className="h-full">
               <article
                 id={member.id}
-                className="group flex h-full flex-col overflow-hidden rounded-3xl border border-line bg-bg-elevated/60 transition-all hover:-translate-y-1 hover:border-brand-500/40"
+                className="group flex h-full flex-col overflow-hidden rounded-3xl border border-brand-500/30 bg-bg-elevated/60 transition-all duration-400 hover:-translate-y-1.5 hover:border-brand-500/80 hover:shadow-[0_28px_60px_-34px_rgb(0_151_178/0.7)]"
               >
                 <div className="relative aspect-[4/3] overflow-hidden bg-[radial-gradient(circle_at_50%_30%,rgb(0_151_178/0.18),transparent_70%)]">
                   <div className="grid-tech absolute inset-0 opacity-40" aria-hidden="true" />
@@ -98,6 +99,10 @@ export default async function TeamPage({ params }: { params: Promise<{ locale: L
                         .join('')}
                     </span>
                   )}
+                  <span
+                    className="absolute inset-x-0 bottom-0 h-1 bg-gradient-to-r from-brand-300 via-brand-500 to-signal-600"
+                    aria-hidden="true"
+                  />
                 </div>
 
                 <div className="flex flex-1 flex-col p-6">
@@ -127,22 +132,12 @@ export default async function TeamPage({ params }: { params: Promise<{ locale: L
         </Stagger>
       </Section>
 
-      <Section className="bg-bg-subtle">
-        <div className="relative overflow-hidden rounded-3xl border border-brand-500/25 bg-brand-500/6 px-7 py-12 text-center sm:px-12">
-          <h2 className="mx-auto max-w-2xl font-display text-2xl font-bold sm:text-3xl">
-            {dict.team.ctaTitle}
-          </h2>
-          <p className="mx-auto mt-4 max-w-xl text-[0.95rem] leading-relaxed text-fg-muted">
-            {dict.team.ctaText}
-          </p>
-          <div className="mt-8">
-            <ButtonLink href={routes.contacto(locale)} size="lg">
-              {dict.engineering.ctaButton}
-              <ArrowRight className="h-4 w-4" />
-            </ButtonLink>
-          </div>
-        </div>
-      </Section>
+      <CtaBand
+        title={dict.team.ctaTitle}
+        text={dict.team.ctaText}
+        href={routes.contacto(locale)}
+        label={dict.engineering.ctaButton}
+      />
     </>
   )
 }

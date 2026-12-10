@@ -32,7 +32,7 @@ export function Faq({
             title={dict.faq.title}
             subtitle={dict.faq.subtitle}
           />
-          <div className="mt-8 rounded-3xl border border-line bg-bg-elevated/60 p-6">
+          <div className="mt-8 rounded-3xl border border-brand-500/35 border-l-4 border-l-brand-500 bg-brand-500/6 p-6">
             <p className="font-display text-lg font-bold">{dict.faq.stillNeedHelp}</p>
             <p className="mt-2 text-[0.86rem] leading-relaxed text-fg-muted">
               {dict.contact.subtitle}
