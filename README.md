@@ -245,7 +245,7 @@ Es completamente opcional: sin `STRAPI_URL` en el entorno del sitio, `src/lib/co
 
 Guía para quien va a publicar en el panel (no a tocar código): **[`cms/GUIA-DE-CONTENIDOS.md`](cms/GUIA-DE-CONTENIDOS.md)**.
 
-Desde el panel también se configuran los contactos: **`salesEmail`** (comercial) y **`supportEmail`** (incidencias), el **número de WhatsApp** y los mensajes que salen precargados en cada caso. Un webhook llamado «Refrescar la web» avisa al sitio en cuanto se publica algo, así el cambio se ve al momento en vez de esperar a la revalidación por hora. **Al desplegar hay que cambiarle la URL**, porque apunta a `localhost`.
+Desde el panel también se configuran los contactos: **`salesEmail`** (comercial) y **`supportEmail`** (incidencias), que se muestran en /contacto; los buzones que reciben los avisos de los formularios, si son otros (**`salesNotifyEmail`** y **`supportNotifyEmail`**; vacíos, los avisos van a los públicos); el **número de WhatsApp** y los mensajes que salen precargados en cada caso. Un webhook llamado «Refrescar la web» avisa al sitio en cuanto se publica algo, así el cambio se ve al momento en vez de esperar a la revalidación por hora. **Al desplegar hay que cambiarle la URL**, porque apunta a `localhost`.
 
 <br />
 

@@ -336,6 +336,8 @@ no hay lista, se entra directo a editar).
 | --- | --- |
 | `salesEmail` | El correo de "Consulta comercial" (precios, catálogo, disponibilidad). |
 | `supportEmail` | El correo de "Soporte técnico" (incidencias de un dispositivo ya instalado). |
+| `salesNotifyEmail` | Opcional. Buzón que recibe los avisos comerciales y de la newsletter; no se ve en la web. Vacío → van a `salesEmail`. |
+| `supportNotifyEmail` | Opcional. Buzón que recibe los avisos de soporte y documentación; no se ve en la web. Vacío → van a `supportEmail`. |
 | `whatsappNumber` | El número de WhatsApp Business — solo dígitos con prefijo de país (p. ej. `34600111222`, sin `+` ni espacios). Es el mismo número para comercial y soporte. |
 | `salesWhatsappMessage` | El mensaje precargado al pulsar "Consulta comercial" por WhatsApp (traducible). |
 | `supportWhatsappMessage` | El mensaje precargado al pulsar "Soporte / incidencias" por WhatsApp (traducible). |
@@ -359,7 +361,7 @@ aparece en la web. No hace falta rellenar `socialLinks` — ver la nota en la
 | **Noticia** | `title`, `excerpt`, `body`, `tag`, `seo` | `slug`, `postDate`, `readingMinutes`, `gradient`, `cover`, `featured` |
 | **Pregunta frecuente** | `question`, `answer` | `slug`, `resource` |
 | **Página legal** | `title`, `intro`, `body`, `seo` | `slug`, `lastUpdated` |
-| **Ajustes del sitio** (único) | `organizationDescription`, `salesWhatsappMessage`, `supportWhatsappMessage`, `seo` | `siteName`, `salesEmail`, `supportEmail`, `contactPhone`, `whatsappNumber`, `socialLinks` |
+| **Ajustes del sitio** (único) | `organizationDescription`, `salesWhatsappMessage`, `supportWhatsappMessage`, `seo` | `siteName`, `salesEmail`, `supportEmail`, `salesNotifyEmail`, `supportNotifyEmail`, `contactPhone`, `whatsappNumber`, `socialLinks` |
 
 Notas sobre campos que no salen en las recetas de arriba porque casi nunca
 hace falta tocarlos:

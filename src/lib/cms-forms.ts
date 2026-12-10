@@ -22,11 +22,22 @@ export class CmsDuplicateError extends Error {}
 
 const DEFAULT_RECIPIENTS = { sales: 'info@iotfenster.com', support: 'soporte@iotfenster.com' } as const
 
+const FIELDS = {
+  sales: { notify: 'salesNotifyEmail', public: 'salesEmail' },
+  support: { notify: 'supportNotifyEmail', public: 'supportEmail' },
+} as const
+
+const asEmail = (value: unknown) =>
+  typeof value === 'string' && value.includes('@') ? value.trim() : undefined
+
 /**
- * A que correo se manda un mensaje: el comercial o el de soporte de los Ajustes
- * del sitio del CMS. Se lee en el momento y sin cache: un cambio hecho en el
- * panel vale para el siguiente mensaje, no una hora despues. Si el CMS no
- * responde o el campo esta vacio, las direcciones de siempre.
+ * A que correo se manda el aviso de un mensaje, segun los Ajustes del sitio del
+ * CMS. Manda el buzon de avisos (salesNotifyEmail / supportNotifyEmail) y, si
+ * esta vacio, el correo publico que se ve en /contacto (salesEmail /
+ * supportEmail). Asi el correo que se ensena y el que recibe los avisos pueden
+ * ser distintos. Se lee en el momento y sin cache: un cambio hecho en el panel
+ * vale para el siguiente mensaje, no una hora despues. Si el CMS no responde o
+ * los dos campos estan vacios, las direcciones de siempre.
  */
 export async function recipientFor(kind: 'sales' | 'support'): Promise<string> {
   const fallback = DEFAULT_RECIPIENTS[kind]
@@ -38,9 +49,9 @@ export async function recipientFor(kind: 'sales' | 'support'): Promise<string> {
     })
     const text = await res.text()
     if (!res.ok) return fallback
-    const body = JSON.parse(text) as { data?: { salesEmail?: unknown; supportEmail?: unknown } }
-    const value = kind === 'sales' ? body.data?.salesEmail : body.data?.supportEmail
-    return typeof value === 'string' && value.includes('@') ? value.trim() : fallback
+    const data = (JSON.parse(text) as { data?: Record<string, unknown> }).data ?? {}
+    const fields = FIELDS[kind]
+    return asEmail(data[fields.notify]) ?? asEmail(data[fields.public]) ?? fallback
   } catch {
     return fallback
   }
