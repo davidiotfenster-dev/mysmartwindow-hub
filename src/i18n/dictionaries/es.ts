@@ -12,7 +12,7 @@ const es = {
     dispositivos: 'Dispositivos',
     ingenieria: 'Ingeniería',
     ecosistemas: 'Ecosistemas',
-    distribuidores: 'Distribuidores',
+    distribuidores: 'Dónde comprar',
     noticias: 'Noticias',
     soporte: 'Soporte',
     app: 'App',
@@ -167,16 +167,53 @@ const es = {
   },
 
   partners: {
-    eyebrow: 'Distribuidores oficiales',
+    eyebrow: 'Distribuidores e instaladores',
     title: 'Dónde comprar',
     subtitle:
-      'IoT Fenster trabaja con fabricantes de cerramientos, no vende directamente al usuario final. Estos son nuestros distribuidores oficiales: contacta con ellos para conseguir nuestros dispositivos.',
+      'IoT Fenster no vende directamente al público: los dispositivos MySmartWindow llegan a tu casa a través de distribuidores oficiales, fabricantes de ventanas e instaladores. Dinos quién eres y te contamos el camino más corto.',
     noOnlineNotice:
       'No es posible comprar online: cada distribuidor gestiona el pedido a través de su propio equipo comercial.',
     brandsLabel: 'Marcas que distribuyen',
     visitSite: 'Visitar web',
     contact: 'Contactar',
     country: 'País',
+    metaTitle: 'Dónde comprar MySmartWindow: distribuidores e instaladores',
+    metaDescription:
+      'Dónde comprar los dispositivos de IoT Fenster para domotizar ventanas y persianas: distribuidores oficiales, qué hacer si eres particular y todo lo que necesitas si eres instalador.',
+    profilesTitle: '¿Quién eres?',
+    profiles: {
+      home: { title: 'Soy particular', text: 'Quiero domotizar las ventanas o las persianas de mi casa.', cta: 'Cómo conseguirlo' },
+      installer: { title: 'Soy instalador', text: 'Monto ventanas, persianas o electricidad y quiero ofrecer MySmartWindow.', cta: 'Lo que necesitas' },
+      maker: { title: 'Fabrico cerramientos', text: 'Quiero integrar la domótica en las ventanas que produzco.', cta: 'Hablemos' },
+    },
+    distributorsTitle: 'Distribuidores oficiales',
+    distributorsText: 'Gestionan los pedidos de nuestros dispositivos. Contacta con el que te quede más cerca.',
+    homeTitle: 'Si eres particular',
+    homeText: 'Tres pasos y tus persianas se suben solas.',
+    homeSteps: [
+      { title: 'Habla con quien te pone las ventanas', text: 'Tu carpintero, instalador de ventanas o electricista de confianza puede pedir los dispositivos a un distribuidor oficial y montártelos.' },
+      { title: 'Elige qué quieres controlar', text: 'Persianas, ventanas o toldos con motor: cada uno lleva su controlador, y si quieres un mando en la pared, el C-WALL.' },
+      { title: 'Descarga la app', text: 'MySmartWindow es gratis para iOS y Android: lo controlas desde el móvil, programas horarios y lo enlazas con Alexa y Google Home.' },
+    ],
+    homeNote: '¿Dudas antes de dar el paso? Escríbenos y te orientamos.',
+    installerTitle: 'Si eres instalador',
+    installerText: 'Todo lo que necesitas para montar MySmartWindow sin sorpresas, y una garantía que te cubre las espaldas.',
+    installerPerks: {
+      manuals: { title: 'Manuales de instalación', text: 'La guía de cada dispositivo, en PDF y en tres idiomas.' },
+      videos: { title: 'Videotutoriales', text: 'Vinculación y configuración paso a paso, en vídeo.' },
+      support: { title: 'Soporte técnico', text: 'Un equipo que te responde cuando algo no cuadra en la obra.' },
+      warranty: { title: '5 años de garantía', text: 'En todos nuestros dispositivos, del CONNECT EVO al C-PULSAR.' },
+    },
+    installerCta: 'Pedir a un distribuidor',
+    makerTitle: '¿Fabricas ventanas o cerramientos?',
+    makerText: 'Trabajamos contigo desde el diseño para que la domótica entre en tu carpintería. Cuéntanos qué fabricas y te explicamos cómo encaja.',
+    faqTitle: 'Preguntas frecuentes',
+    faq: [
+      { q: '¿Se puede comprar online?', a: 'No. IoT Fenster no vende directamente al público ni tiene tienda online: los pedidos los gestionan los distribuidores oficiales, que trabajan con fabricantes de ventanas e instaladores.' },
+      { q: '¿Cuánto cuesta?', a: 'Depende del dispositivo, de cuántos cerramientos quieras controlar y de la instalación. Te lo dará tu instalador o el distribuidor al pedir presupuesto. La app MySmartWindow es gratuita.' },
+      { q: '¿Lo puedo instalar yo?', a: 'Los dispositivos van conectados al motor y a la instalación eléctrica, así que recomendamos que los monte un profesional. Una vez instalados, vincularlos a la app es sencillo y lo explicamos en vídeo.' },
+      { q: 'Soy instalador, ¿cómo empiezo?', a: 'Contacta con un distribuidor oficial para hacer el pedido y échale un vistazo a los manuales y vídeos de instalación. Si te surge cualquier duda técnica, nuestro soporte te ayuda.' },
+    ],
   },
 
   values: {

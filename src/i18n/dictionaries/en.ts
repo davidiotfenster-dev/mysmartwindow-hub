@@ -14,7 +14,7 @@ const en: Dictionary = {
     dispositivos: 'Devices',
     ingenieria: 'Engineering',
     ecosistemas: 'Ecosystems',
-    distribuidores: 'Distributors',
+    distribuidores: 'Where to buy',
     noticias: 'News',
     soporte: 'Support',
     app: 'App',
@@ -168,16 +168,53 @@ const en: Dictionary = {
   },
 
   partners: {
-    eyebrow: 'Official distributors',
+    eyebrow: 'Distributors and installers',
     title: 'Where to buy',
     subtitle:
-      'IoT Fenster works with enclosure manufacturers, not directly with end users. These are our official distributors: get in touch with them to get our devices.',
+      'IoT Fenster does not sell directly to the public: MySmartWindow devices reach your home through official distributors, window manufacturers and installers. Tell us who you are and we will show you the shortest way.',
     noOnlineNotice:
       'Online purchase is not available: each distributor handles orders through their own sales team.',
     brandsLabel: 'Brands they distribute',
     visitSite: 'Visit website',
     contact: 'Contact',
     country: 'Country',
+    metaTitle: 'Where to buy MySmartWindow: distributors and installers',
+    metaDescription:
+      'Where to buy IoT Fenster devices to automate windows and blinds: official distributors, what to do as a homeowner and everything you need as an installer.',
+    profilesTitle: 'Who are you?',
+    profiles: {
+      home: { title: 'I am a homeowner', text: 'I want to automate the windows or blinds in my home.', cta: 'How to get it' },
+      installer: { title: 'I am an installer', text: 'I fit windows, blinds or electrics and want to offer MySmartWindow.', cta: 'What you need' },
+      maker: { title: 'I make window systems', text: 'I want to build home automation into the windows I produce.', cta: 'Let’s talk' },
+    },
+    distributorsTitle: 'Official distributors',
+    distributorsText: 'They handle orders for our devices. Get in touch with the one closest to you.',
+    homeTitle: 'If you are a homeowner',
+    homeText: 'Three steps and your blinds go up on their own.',
+    homeSteps: [
+      { title: 'Talk to whoever fits your windows', text: 'Your joiner, window installer or trusted electrician can order the devices from an official distributor and fit them for you.' },
+      { title: 'Choose what to control', text: 'Motorised blinds, windows or awnings: each one takes its controller, and if you want a wall switch, the C-WALL.' },
+      { title: 'Download the app', text: 'MySmartWindow is free for iOS and Android: control everything from your phone, set schedules and link it to Alexa and Google Home.' },
+    ],
+    homeNote: 'Questions before you take the step? Write to us and we will guide you.',
+    installerTitle: 'If you are an installer',
+    installerText: 'Everything you need to fit MySmartWindow with no surprises, and a warranty that has your back.',
+    installerPerks: {
+      manuals: { title: 'Installation manuals', text: 'The guide for every device, in PDF and in three languages.' },
+      videos: { title: 'Video tutorials', text: 'Pairing and setup step by step, on video.' },
+      support: { title: 'Technical support', text: 'A team that answers when something does not add up on site.' },
+      warranty: { title: '5-year warranty', text: 'On all our devices, from the CONNECT EVO to the C-PULSAR.' },
+    },
+    installerCta: 'Order from a distributor',
+    makerTitle: 'Do you make windows or window systems?',
+    makerText: 'We work with you from the design stage so the automation fits your joinery. Tell us what you make and we will explain how it fits.',
+    faqTitle: 'Frequently asked questions',
+    faq: [
+      { q: 'Can I buy online?', a: 'No. IoT Fenster does not sell directly to the public and has no online shop: orders are handled by official distributors, who work with window manufacturers and installers.' },
+      { q: 'How much does it cost?', a: 'It depends on the device, how many windows you want to control and the installation. Your installer or the distributor will give you a quote. The MySmartWindow app is free.' },
+      { q: 'Can I install it myself?', a: 'The devices are wired to the motor and to the mains, so we recommend having them fitted by a professional. Once installed, pairing them with the app is easy and we explain it on video.' },
+      { q: 'I am an installer, how do I start?', a: 'Contact an official distributor to place your order and take a look at the installation manuals and videos. If any technical question comes up, our support team will help.' },
+    ],
   },
 
   values: {

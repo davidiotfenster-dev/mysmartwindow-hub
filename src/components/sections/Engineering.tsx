@@ -3,6 +3,8 @@ import { ArrowUpRight, CircuitBoard, Cloud, Cpu, Smartphone } from 'lucide-react
 
 import { ButtonLink, Section, SectionHeading } from '@/components/ui/primitives'
 import { Stagger, StaggerItem } from '@/components/ui/motion'
+import { AccentCard, ColorIcon, TONE_ORDER, toneText } from '@/components/ui/lively'
+import { cn } from '@/lib/utils'
 import { routes } from '@/lib/navigation'
 import type { Dictionary } from '@/i18n'
 import type { Locale } from '@/i18n/config'
@@ -79,39 +81,46 @@ export function EngineeringStack({ locale, dict }: { locale: Locale; dict: Dicti
     <Section>
       <Stagger className="grid gap-5 lg:grid-cols-2">
         {all.map(({ Icon, data, href }, index) => {
-          const cardClass =
-            'group relative flex h-full gap-5 overflow-hidden rounded-3xl border border-line bg-bg-elevated/60 p-8 transition-all duration-400 hover:border-brand-500/45'
+          // Cada capa lleva su color: se distinguen de un vistazo
+          const tone = TONE_ORDER[index % TONE_ORDER.length]
           const content = (
-            <>
+            <AccentCard tone={tone} className="p-8">
               {/* Número de capa, de dentro hacia fuera */}
               <span
-                className="pointer-events-none absolute -right-2 -top-4 font-display text-[5rem] font-bold leading-none text-brand-500/8"
+                className={cn(
+                  'pointer-events-none absolute -right-1 -top-5 font-display text-[5.5rem] font-bold leading-none opacity-15',
+                  toneText(tone)
+                )}
                 aria-hidden="true"
               >
                 {index + 1}
               </span>
 
-              <span className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-brand-500/10 text-brand-500 transition-all duration-400 group-hover:bg-brand-500 group-hover:text-white">
-                <Icon className="h-6 w-6" strokeWidth={1.6} />
-              </span>
-
-              <div className="relative">
-                <h2 className="font-display text-xl font-bold">{data.title}</h2>
-                <p className="mt-2.5 text-[0.92rem] leading-relaxed text-fg-muted">
-                  {data.description}
-                </p>
+              <div className="flex gap-5">
+                <ColorIcon tone={tone} size="lg">
+                  <Icon className="h-6 w-6" strokeWidth={1.7} />
+                </ColorIcon>
+                <div className="relative">
+                  <p className={cn('text-[0.68rem] font-bold uppercase tracking-[0.18em]', toneText(tone))}>
+                    {String(index + 1).padStart(2, '0')}
+                  </p>
+                  <h2 className="mt-1 font-display text-xl font-bold">{data.title}</h2>
+                  <p className="mt-2.5 text-[0.92rem] leading-relaxed text-fg-muted">
+                    {data.description}
+                  </p>
+                </div>
               </div>
-            </>
+            </AccentCard>
           )
 
           return (
             <StaggerItem key={data.title} className="h-full">
               {href ? (
-                <Link href={href} className={cardClass}>
+                <Link href={href} className="block h-full">
                   {content}
                 </Link>
               ) : (
-                <div className={cardClass}>{content}</div>
+                content
               )}
             </StaggerItem>
           )
