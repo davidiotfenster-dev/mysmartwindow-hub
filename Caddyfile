@@ -267,6 +267,30 @@ www.iotfenster.com {
 	@cPulsarIt path /c-pulsar-it /c-pulsar-it/
 	redir @cPulsarIt /it/dispositivos/c-pulsar permanent
 
+	# Las ultimas URL del WordPress que Search Console seguia viendo con 404
+	# (10-dic-2026). Cada una tenia ya su gemela en otro idioma redirigida.
+	@graciasFormulario path /gracias-formulario /gracias-formulario/
+	redir @graciasFormulario /es/contacto permanent
+
+	@catalogoViejoIcon path /producto/icon-1 /producto/icon-1/ /product/icon-1 /product/icon-1/
+	redir @catalogoViejoIcon /es/dispositivos permanent
+
+	@enCwallSky path /en/c-wall-sky /en/c-wall-sky/
+	redir @enCwallSky /en/dispositivos/c-wall-sky permanent
+
+	@enAvisoLegal path /en/aviso-legal /en/aviso-legal/
+	redir @enAvisoLegal /en/legal/aviso-legal permanent
+
+	@enTerminosAlexa path /en/terminos-de-uso-alexa-skills /en/terminos-de-uso-alexa-skills/ /en/terminos-de-uso-google-home /en/terminos-de-uso-google-home/
+	redir @enTerminosAlexa /en/ecosistemas permanent
+
+	@itSky path /it/cwall/sky /it/cwall/sky/
+	redir @itSky /it/dispositivos/c-wall-sky permanent
+
+	# El servicio de avisos se cuenta en la ficha del Connect-2, como el offline
+	@itAvvisi path /it/connect2/servizio-di-avvisi /it/connect2/servizio-di-avvisi/ /en/it/connect2/servizio-di-avvisi /en/it/connect2/servizio-di-avvisi/
+	redir @itAvvisi /it/dispositivos/connect-2 permanent
+
 	# ---------------------------------------------------------------------
 	# Ingles
 	#
