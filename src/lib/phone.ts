@@ -1,27 +1,19 @@
 /**
- * Teléfono de contacto tal como llega del CMS ("660804391", "+34 660 80 43 91",
- * "0034660804391"...) convertido en lo que necesita la web: el enlace `tel:` en
- * formato internacional y el número legible. Sin prefijo de país se entiende
- * que es un número español.
+ * Teléfono que deja la gente en el formulario de contacto. Se acepta como lo
+ * escriban ("660 80 43 91", "+34 660804391", "(+39) 06-1234-5678"...): solo se
+ * comprueba que sean cifras con separadores normales y una cantidad de cifras
+ * con sentido (de 7 a 15, el máximo internacional). Lo usan el formulario y la
+ * ruta /api/contacto, para que los dos digan lo mismo.
  */
-export interface Phone {
-  /** Para el href: `tel:+34660804391`. */
-  href: string
-  /** Para leerlo: `+34 660 80 43 91`. */
-  display: string
+export const PHONE_MAX_LENGTH = 40
+
+export function isValidPhone(value: string): boolean {
+  const trimmed = value.trim()
+  if (!trimmed || trimmed.length > PHONE_MAX_LENGTH) return false
+  if (!/^\+?[\d\s().\-/]+$/.test(trimmed)) return false
+  const digits = trimmed.replace(/\D/g, '').length
+  return digits >= 7 && digits <= 15
 }
 
-export function formatPhone(raw: string | undefined): Phone | undefined {
-  const trimmed = raw?.trim()
-  if (!trimmed) return undefined
-
-  let digits = trimmed.replace(/\D/g, '')
-  if (trimmed.startsWith('00')) digits = digits.slice(2)
-  else if (!trimmed.startsWith('+') && digits.length === 9) digits = `34${digits}`
-  if (digits.length < 8) return undefined
-
-  const href = `tel:+${digits}`
-  const spanish = digits.match(/^34(\d{3})(\d{2})(\d{2})(\d{2})$/)
-  const display = spanish ? `+34 ${spanish.slice(1).join(' ')}` : `+${digits}`
-  return { href, display }
-}
+/** El teléfono es obligatorio en Soporte técnico: por una incidencia suele hacer falta llamar. */
+export const phoneRequired = (subject: string) => subject === 'support'

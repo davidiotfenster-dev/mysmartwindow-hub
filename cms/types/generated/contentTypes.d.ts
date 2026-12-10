@@ -553,6 +553,10 @@ export interface ApiContactMessageContactMessage
       Schema.Attribute.SetMinMaxLength<{
         maxLength: 20;
       }>;
+    phone: Schema.Attribute.String &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 40;
+      }>;
     profile: Schema.Attribute.Enumeration<
       ['manufacturer', 'distributor', 'installer', 'user']
     >;

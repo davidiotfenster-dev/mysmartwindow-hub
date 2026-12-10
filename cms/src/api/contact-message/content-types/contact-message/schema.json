@@ -11,6 +11,7 @@
   "attributes": {
     "name": { "type": "string", "required": true, "maxLength": 120 },
     "email": { "type": "email", "required": true },
+    "phone": { "type": "string", "maxLength": 40 },
     "company": { "type": "string", "maxLength": 180 },
     "profile": {
       "type": "enumeration",

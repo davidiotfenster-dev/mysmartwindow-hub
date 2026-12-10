@@ -228,6 +228,8 @@ const en: Dictionary = {
     name: 'Name',
     email: 'Email',
     company: 'Company (optional)',
+    phone: 'Phone',
+    phoneOptional: 'Phone (optional)',
     subject: 'Subject',
     message: 'Message',
     messagePlaceholder: 'Describe your question in as much detail as you can…',
@@ -253,6 +255,7 @@ const en: Dictionary = {
     errors: {
       name: 'Tell us your name.',
       email: 'We need a valid email.',
+      phone: 'Please leave a valid phone number so we can call you.',
       profile: 'Tell us where you are writing from.',
       subject: 'Pick a subject.',
       message: 'Tell us a bit more (at least 10 characters).',
@@ -479,7 +482,6 @@ const en: Dictionary = {
 
   contactChannels: {
     eyebrow: 'Direct contact',
-    callLabel: 'Call {phone}',
     sales: {
       title: 'Sales inquiry',
       description: 'Pricing, catalog and availability for your project.',
