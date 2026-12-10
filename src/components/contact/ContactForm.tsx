@@ -12,14 +12,16 @@ import type { Dictionary } from '@/i18n'
 import type { Locale } from '@/i18n/config'
 import { withBasePath } from '@/lib/base-path'
 import { trackEvent } from '@/lib/analytics'
+import { isValidPhone, PHONE_MAX_LENGTH, phoneRequired } from '@/lib/phone'
 
-type Field = 'name' | 'email' | 'profile' | 'subject' | 'message' | 'consent'
+type Field = 'name' | 'email' | 'phone' | 'profile' | 'subject' | 'message' | 'consent'
 type Status = 'idle' | 'loading' | 'ok' | 'error'
 
 export function ContactForm({ dict, locale }: { dict: Dictionary; locale: Locale }) {
   const [values, setValues] = useState({
     name: '',
     email: '',
+    phone: '',
     company: '',
     profile: '',
     subject: '',
@@ -51,6 +53,9 @@ export function ContactForm({ dict, locale }: { dict: Dictionary; locale: Locale
     const next: Partial<Record<Field, string>> = {}
     if (values.name.trim().length < 2) next.name = dict.contact.errors.name
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(values.email)) next.email = dict.contact.errors.email
+    if (values.phone.trim() ? !isValidPhone(values.phone) : phoneRequired(values.subject)) {
+      next.phone = dict.contact.errors.phone
+    }
     if (!values.profile) next.profile = dict.contact.errors.profile
     if (!values.subject) next.subject = dict.contact.errors.subject
     if (values.message.trim().length < 10) next.message = dict.contact.errors.message
@@ -77,6 +82,7 @@ export function ContactForm({ dict, locale }: { dict: Dictionary; locale: Locale
       setValues({
         name: '',
         email: '',
+        phone: '',
         company: '',
         profile: '',
         subject: '',
@@ -161,6 +167,24 @@ export function ContactForm({ dict, locale }: { dict: Dictionary; locale: Locale
           />
         </Field>
 
+        <Field
+          label={phoneRequired(values.subject) ? dict.contact.phone : dict.contact.phoneOptional}
+          error={errors.phone}
+          htmlFor="phone"
+          required={phoneRequired(values.subject)}
+        >
+          <input
+            id="phone"
+            type="tel"
+            inputMode="tel"
+            maxLength={PHONE_MAX_LENGTH}
+            value={values.phone}
+            onChange={(e) => setValues({ ...values, phone: e.target.value })}
+            className={fieldClass(errors.phone)}
+            autoComplete="tel"
+          />
+        </Field>
+
         <Field label={dict.contact.company} htmlFor="company">
           <input
             id="company"
@@ -171,7 +195,13 @@ export function ContactForm({ dict, locale }: { dict: Dictionary; locale: Locale
           />
         </Field>
 
-        <Field label={dict.contact.subject} error={errors.subject} htmlFor="subject" required>
+        <Field
+          label={dict.contact.subject}
+          error={errors.subject}
+          htmlFor="subject"
+          required
+          className="sm:col-span-2"
+        >
           <select
             id="subject"
             value={values.subject}
@@ -277,16 +307,18 @@ function Field({
   htmlFor,
   error,
   required,
+  className,
   children,
 }: {
   label: string
   htmlFor: string
   error?: string
   required?: boolean
+  className?: string
   children: React.ReactNode
 }) {
   return (
-    <div>
+    <div className={className}>
       <label htmlFor={htmlFor} className="mb-1.5 block text-[0.82rem] font-semibold">
         {label}
         {required && <span className="ml-0.5 text-brand-500">*</span>}
