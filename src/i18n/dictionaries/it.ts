@@ -575,6 +575,80 @@ const it: Dictionary = {
     closingTitle: 'Perché conviene farsi affiancare',
     closingText:
       'Con una buona consulenza sviluppi le tue idee dentro un quadro legale e di sicurezza, e ti risparmi gli errori che rallentano un progetto. Il risultato è un modello di business adatto a come vive la gente oggi.',
+    processTitle: 'Come lavoriamo',
+    processSubtitle: 'Dall’idea al prodotto connesso, con un solo team dall’inizio alla fine.',
+    steps: [
+      {
+        title: 'Ascoltiamo la tua idea',
+        description:
+          'Ci racconti quale prodotto vuoi connettere e perché. Valutiamo se ha prospettive e cosa servirebbe per portarlo sul mercato.',
+      },
+      {
+        title: 'Definiamo il progetto',
+        description:
+          'Fissiamo obiettivi raggiungibili, verifichiamo le norme applicabili e scegliamo materiali e connettività.',
+      },
+      {
+        title: 'Progettiamo ogni livello',
+        description:
+          'Elettronica, firmware, cloud e app nascono dallo stesso team, pensati perché il dispositivo entri nel tuo serramento senza riprogettarlo.',
+      },
+      {
+        title: 'Lo portiamo sul mercato',
+        description:
+          'Ti affianchiamo finché il prodotto funziona a casa del cliente finale, con l’app MySmartWindow o integrato nel tuo ecosistema.',
+      },
+    ],
+    whyTitle: 'Perché IoT Fenster',
+    why: [
+      {
+        title: 'Ingegneria propria',
+        description:
+          'Non siamo solo consulenti: progettiamo i nostri dispositivi, il loro firmware, il cloud e l’app. Ti consigliamo partendo da ciò che abbiamo già portato sul mercato.',
+      },
+      {
+        title: 'Fatto in Spagna, conforme alle norme UE',
+        description:
+          'Progettiamo e produciamo in Spagna, e curiamo la conformità alle normative europee fin dal primo giorno del progetto.',
+      },
+      {
+        title: 'Compatibile con ciò che le persone già usano',
+        description:
+          'Quello che connettiamo funziona con Alexa, Google Home e IFTTT, oltre che con la nostra app.',
+      },
+      {
+        title: 'Garanzia di 5 anni',
+        description:
+          'I nostri dispositivi hanno una garanzia di 5 anni: la stessa esigenza che applichiamo ai progetti che seguiamo.',
+      },
+    ],
+    faqTitle: 'Consulenza IoT: domande frequenti',
+    faq: [
+      {
+        q: 'Che cos’è la consulenza IoT?',
+        a: 'È affiancare un’azienda nel connettere i propri prodotti a internet: valutare se l’idea ha prospettive, quali norme si applicano, quali materiali e quale rete servono e come sarà l’app che li controlla.',
+      },
+      {
+        q: 'A chi si rivolge questa consulenza?',
+        a: 'Ai produttori di finestre, porte, tapparelle, tende da sole e altri serramenti per l’edilizia che vogliono aggiungere connettività ai propri prodotti, anche se non sanno ancora da dove cominciare.',
+      },
+      {
+        q: 'Devo avere già un prodotto o un team tecnico?',
+        a: 'No. Possiamo partire da un’idea: ne valutiamo il potenziale, fissiamo obiettivi raggiungibili e ti guidiamo in ogni fase del processo.',
+      },
+      {
+        q: 'Cosa comprende?',
+        a: 'Analisi delle esigenze, definizione degli obiettivi, conformità normativa, scelta dei materiali, sicurezza e affidabilità della rete e consulenza di design.',
+      },
+      {
+        q: 'Potete sviluppare anche il dispositivo e l’app?',
+        a: 'Sì. Progettiamo l’elettronica, il firmware, il cloud e l’app MySmartWindow, e lavoriamo con il produttore fin dalla progettazione perché il dispositivo si integri nel suo serramento.',
+      },
+      {
+        q: 'Come iniziamo?',
+        a: 'Scrivici dal modulo di contatto e raccontaci la tua idea. Ti diremo se ha prospettive e cosa servirebbe per portarla sul mercato.',
+      },
+    ],
   },
 
   homeAutomationPage: {

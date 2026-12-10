@@ -577,6 +577,80 @@ const es = {
     closingTitle: 'Por qué conviene acompañarse bien',
     closingText:
       'Con una buena consultoría desarrollas tus ideas siguiendo un protocolo legal y de seguridad, y te ahorras los errores que retrasan un proyecto. El resultado es un modelo de negocio que se adapta a cómo vive la gente hoy.',
+    processTitle: 'Cómo trabajamos',
+    processSubtitle: 'De la idea al producto conectado, con un solo equipo de principio a fin.',
+    steps: [
+      {
+        title: 'Escuchamos tu idea',
+        description:
+          'Nos cuentas qué producto quieres conectar y para qué. Analizamos si tiene recorrido y qué haría falta para llevarlo al mercado.',
+      },
+      {
+        title: 'Definimos el proyecto',
+        description:
+          'Fijamos objetivos alcanzables, revisamos la normativa que aplica y elegimos materiales y conectividad.',
+      },
+      {
+        title: 'Diseñamos cada capa',
+        description:
+          'Electrónica, firmware, nube y aplicación salen del mismo equipo, pensadas para que el dispositivo entre en tu carpintería sin rediseñarla.',
+      },
+      {
+        title: 'Lo llevamos al mercado',
+        description:
+          'Te acompañamos hasta que el producto funciona en casa del cliente final, con la app MySmartWindow o integrado en tu propio ecosistema.',
+      },
+    ],
+    whyTitle: 'Por qué con IoT Fenster',
+    why: [
+      {
+        title: 'Ingeniería propia',
+        description:
+          'No somos solo consultores: diseñamos nuestros propios dispositivos, su firmware, la nube y la app. Te asesoramos con lo que ya hemos puesto en el mercado.',
+      },
+      {
+        title: 'Hecho en España, con normativa europea',
+        description:
+          'Diseñamos y fabricamos en España, y cuidamos el cumplimiento normativo europeo desde el primer día del proyecto.',
+      },
+      {
+        title: 'Compatible con lo que ya usa la gente',
+        description:
+          'Lo que conectamos funciona con Alexa, Google Home e IFTTT, además de con nuestra propia app.',
+      },
+      {
+        title: 'Garantía de 5 años',
+        description:
+          'Nuestros dispositivos tienen garantía de 5 años: la misma exigencia que aplicamos a los proyectos que acompañamos.',
+      },
+    ],
+    faqTitle: 'Preguntas frecuentes sobre consultoría IoT',
+    faq: [
+      {
+        q: '¿Qué es una consultoría IoT?',
+        a: 'Es acompañar a una empresa para conectar sus productos a internet: analizar si la idea tiene recorrido, qué normativa aplica, qué materiales y qué red hacen falta y cómo será la app con la que se controlan.',
+      },
+      {
+        q: '¿Para quién es esta consultoría?',
+        a: 'Para fabricantes de ventanas, puertas, persianas, toldos y otros cerramientos que quieren añadir conectividad a sus productos, aunque todavía no sepan por dónde empezar.',
+      },
+      {
+        q: '¿Necesito tener ya un producto o un equipo técnico?',
+        a: 'No. Podemos partir de una idea: analizamos su potencial, fijamos objetivos alcanzables y te guiamos en cada paso del proceso.',
+      },
+      {
+        q: '¿Qué incluye?',
+        a: 'Análisis de necesidades, definición de objetivos, cumplimiento normativo, selección de materiales, seguridad y fiabilidad de la red y asesoramiento en diseño.',
+      },
+      {
+        q: '¿Podéis desarrollar también el dispositivo y la app?',
+        a: 'Sí. Diseñamos la electrónica, el firmware, la nube y la aplicación MySmartWindow, y trabajamos con el fabricante desde el diseño para que el dispositivo encaje en su carpintería.',
+      },
+      {
+        q: '¿Cómo empezamos?',
+        a: 'Escríbenos desde el formulario de contacto y cuéntanos tu idea. Te diremos si tiene recorrido y qué haría falta para llevarla al mercado.',
+      },
+    ],
   },
 
   homeAutomationPage: {

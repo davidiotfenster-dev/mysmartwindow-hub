@@ -1,6 +1,18 @@
 import type { Metadata } from 'next'
 import Image from 'next/image'
-import { ArrowRight, ClipboardCheck, Compass, Network, Palette, ShieldCheck, Target } from 'lucide-react'
+import {
+  ArrowRight,
+  BadgeCheck,
+  ChevronDown,
+  ClipboardCheck,
+  Compass,
+  Cpu,
+  Network,
+  Palette,
+  Plug,
+  ShieldCheck,
+  Target,
+} from 'lucide-react'
 
 import { PageHeader } from '@/components/layout/PageHeader'
 import { GradientTitle } from '@/components/ui/GradientTitle'
@@ -22,7 +34,9 @@ export async function generateMetadata({
   const { locale } = await params
   const dict = getDictionary(locale)
   return {
-    title: dict.consulting.metaTitle,
+    // Con la marca de la empresa (IoT Fenster), no la de la app: es el servicio
+    // de ingeniería, igual que la portada.
+    title: { absolute: `${dict.consulting.metaTitle} | IoT Fenster` },
     description: dict.consulting.metaDescription,
     alternates: alternates('/ingenieria/consultoria', locale),
     openGraph: {
@@ -75,9 +89,24 @@ export default async function ConsultingPage({ params }: { params: Promise<{ loc
     },
   }
 
+  // Las preguntas frecuentes, marcadas como FAQPage: es el formato que leen los
+  // buscadores (y sus respuestas con IA) para citar una respuesta concreta.
+  const faqSchema = {
+    '@type': 'FAQPage',
+    '@id': absolute(`/${locale}/ingenieria/consultoria#faq`),
+    inLanguage: localeMeta[locale].htmlLang,
+    mainEntity: page.faq.map((item) => ({
+      '@type': 'Question',
+      name: item.q,
+      acceptedAnswer: { '@type': 'Answer', text: item.a },
+    })),
+  }
+
+  const whyIcons = [Cpu, BadgeCheck, Plug, ShieldCheck] as const
+
   return (
     <>
-      <JsonLd data={jsonLd(serviceSchema, breadcrumbSchema(crumbs))} />
+      <JsonLd data={jsonLd(serviceSchema, faqSchema, breadcrumbSchema(crumbs))} />
 
       <PageHeader
         eyebrow={dict.consulting.eyebrow}
@@ -113,6 +142,22 @@ export default async function ConsultingPage({ params }: { params: Promise<{ loc
         </Stagger>
       </Section>
 
+      {/* ---------- Cómo trabajamos ---------- */}
+      <Section className="border-t border-line">
+        <SectionHeading title={page.processTitle} subtitle={page.processSubtitle} align="center" />
+        <ol className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {page.steps.map((step, i) => (
+            <li key={step.title} className="relative rounded-3xl border border-line bg-bg-elevated/60 p-7">
+              <span className="font-display text-3xl font-bold text-brand-500/80">
+                {String(i + 1).padStart(2, '0')}
+              </span>
+              <h3 className="mt-3 font-display text-lg font-bold">{step.title}</h3>
+              <p className="mt-2.5 text-[0.88rem] leading-relaxed text-fg-muted">{step.description}</p>
+            </li>
+          ))}
+        </ol>
+      </Section>
+
       <Section className="border-t border-line">
         <div className="grid gap-10 lg:grid-cols-2 lg:items-center lg:gap-16">
           <div className="relative aspect-[4/3] overflow-hidden rounded-3xl border border-line">
@@ -138,6 +183,55 @@ export default async function ConsultingPage({ params }: { params: Promise<{ loc
         <div className="mx-auto max-w-3xl">
           <h2 className="font-display text-2xl font-bold sm:text-3xl">{page.closingTitle}</h2>
           <p className="mt-5 text-[0.95rem] leading-relaxed text-fg-muted">{page.closingText}</p>
+        </div>
+      </Section>
+
+      {/* ---------- Por qué con IoT Fenster ---------- */}
+      <Section className="border-t border-line">
+        <SectionHeading title={page.whyTitle} align="center" />
+        <div className="mt-12 grid gap-5 sm:grid-cols-2">
+          {page.why.map((item, i) => {
+            const Icon = whyIcons[i] ?? BadgeCheck
+            return (
+              <div key={item.title} className="flex gap-4 rounded-3xl border border-line bg-bg-elevated/60 p-7">
+                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-brand-500/10 text-brand-500">
+                  <Icon className="h-4.5 w-4.5" strokeWidth={2.2} />
+                </span>
+                <div>
+                  <h3 className="font-display text-lg font-bold">{item.title}</h3>
+                  <p className="mt-2 text-[0.88rem] leading-relaxed text-fg-muted">{item.description}</p>
+                </div>
+              </div>
+            )
+          })}
+        </div>
+        <div className="mt-8 flex flex-wrap justify-center gap-2.5">
+          <ButtonLink href={routes.ingenieria(locale)} variant="outline">
+            {dict.engineering.eyebrow}
+            <ArrowRight className="h-4 w-4" />
+          </ButtonLink>
+          <ButtonLink href={routes.dispositivos(locale)} variant="outline">
+            {dict.devices.title}
+            <ArrowRight className="h-4 w-4" />
+          </ButtonLink>
+        </div>
+      </Section>
+
+      {/* ---------- Preguntas frecuentes ---------- */}
+      <Section className="border-t border-line bg-bg-subtle">
+        <div className="mx-auto max-w-3xl">
+          <h2 className="font-display text-2xl font-bold sm:text-3xl">{page.faqTitle}</h2>
+          <div className="mt-8 divide-y divide-line rounded-3xl border border-line bg-bg-elevated/60">
+            {page.faq.map((item, i) => (
+              <details key={item.q} className="group px-6 py-5" open={i === 0}>
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-display font-bold [&::-webkit-details-marker]:hidden">
+                  <h3 className="text-[1rem]">{item.q}</h3>
+                  <ChevronDown className="h-4 w-4 shrink-0 text-fg-subtle transition-transform group-open:rotate-180" />
+                </summary>
+                <p className="mt-3 text-[0.92rem] leading-relaxed text-fg-muted">{item.a}</p>
+              </details>
+            ))}
+          </div>
         </div>
       </Section>
 

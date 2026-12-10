@@ -575,6 +575,80 @@ const en: Dictionary = {
     closingTitle: 'Why good guidance pays off',
     closingText:
       'With the right consulting you develop your ideas within a legal and safety framework, and you avoid the mistakes that hold a project back. What you get is a business model that fits how people live today.',
+    processTitle: 'How we work',
+    processSubtitle: 'From the idea to the connected product, with one team from start to finish.',
+    steps: [
+      {
+        title: 'We listen to your idea',
+        description:
+          'You tell us which product you want to connect and why. We assess whether it has potential and what it would take to bring it to market.',
+      },
+      {
+        title: 'We define the project',
+        description:
+          'We set achievable goals, review the regulations that apply and choose materials and connectivity.',
+      },
+      {
+        title: 'We design every layer',
+        description:
+          'Electronics, firmware, cloud and app come from the same team, designed so the device fits into your joinery without redesigning it.',
+      },
+      {
+        title: 'We take it to market',
+        description:
+          'We stay with you until the product works in the end customer’s home, with the MySmartWindow app or integrated into your own ecosystem.',
+      },
+    ],
+    whyTitle: 'Why IoT Fenster',
+    why: [
+      {
+        title: 'In-house engineering',
+        description:
+          'We are not just consultants: we design our own devices, their firmware, the cloud and the app. Our advice comes from what we have already put on the market.',
+      },
+      {
+        title: 'Made in Spain, EU compliant',
+        description:
+          'We design and manufacture in Spain, and we take care of European regulatory compliance from day one of the project.',
+      },
+      {
+        title: 'Works with what people already use',
+        description:
+          'What we connect works with Alexa, Google Home and IFTTT, as well as with our own app.',
+      },
+      {
+        title: '5-year warranty',
+        description:
+          'Our devices come with a 5-year warranty: the same standard we apply to the projects we support.',
+      },
+    ],
+    faqTitle: 'IoT consulting: frequently asked questions',
+    faq: [
+      {
+        q: 'What is IoT consulting?',
+        a: 'It means helping a company connect its products to the internet: assessing whether the idea has potential, which regulations apply, which materials and network are needed and what the app that controls them will be like.',
+      },
+      {
+        q: 'Who is this consulting for?',
+        a: 'For manufacturers of windows, doors, shutters, awnings and other enclosures who want to add connectivity to their products, even if they do not yet know where to start.',
+      },
+      {
+        q: 'Do I need an existing product or a technical team?',
+        a: 'No. We can start from an idea: we assess its potential, set achievable goals and guide you through every step of the process.',
+      },
+      {
+        q: 'What does it include?',
+        a: 'Needs analysis, goal setting, regulatory compliance, material selection, network security and reliability, and design advice.',
+      },
+      {
+        q: 'Can you also develop the device and the app?',
+        a: 'Yes. We design the electronics, the firmware, the cloud and the MySmartWindow app, and we work with the manufacturer from the design stage so the device fits their joinery.',
+      },
+      {
+        q: 'How do we get started?',
+        a: 'Write to us through the contact form and tell us your idea. We will tell you whether it has potential and what it would take to bring it to market.',
+      },
+    ],
   },
 
   homeAutomationPage: {
