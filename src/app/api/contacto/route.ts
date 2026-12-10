@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server'
 import { z } from 'zod'
 
 import { recipientFor, saveToCms } from '@/lib/cms-forms'
+import { isValidPhone, PHONE_MAX_LENGTH, phoneRequired } from '@/lib/phone'
 import { MailNotConfiguredError, sendMail } from '@/lib/mail'
 import { clientIp, rateLimited } from '@/lib/rate-limit'
 
@@ -24,15 +25,22 @@ export const runtime = 'nodejs'
  * formulario ya lo muestra- y el mensaje completo se escribe en el log, para
  * no perderlo.
  */
-const schema = z.object({
-  name: z.string().min(2).max(120),
-  email: z.string().email().max(180),
-  company: z.string().max(180).optional().or(z.literal('')),
-  profile: z.enum(['manufacturer', 'distributor', 'installer', 'user']),
-  subject: z.enum(['support', 'commercial', 'docs', 'other']),
-  message: z.string().min(10).max(5000),
-  consent: z.literal(true),
-})
+const schema = z
+  .object({
+    name: z.string().min(2).max(120),
+    email: z.string().email().max(180),
+    // Obligatorio en soporte (ver phoneRequired); en el resto, si viene, tiene que ser valido
+    phone: z.string().trim().max(PHONE_MAX_LENGTH).optional().default(''),
+    company: z.string().max(180).optional().or(z.literal('')),
+    profile: z.enum(['manufacturer', 'distributor', 'installer', 'user']),
+    subject: z.enum(['support', 'commercial', 'docs', 'other']),
+    message: z.string().min(10).max(5000),
+    consent: z.literal(true),
+  })
+  .refine((data) => (data.phone ? isValidPhone(data.phone) : !phoneRequired(data.subject)), {
+    path: ['phone'],
+    message: 'invalid_phone',
+  })
 
 const SUBJECT_LABEL = {
   support: 'Soporte técnico',
@@ -83,7 +91,7 @@ export async function POST(request: Request) {
     )
   }
 
-  const { name, email, company, profile, subject, message } = parsed.data
+  const { name, email, phone, company, profile, subject, message } = parsed.data
   const at = new Date().toISOString()
   const language = pageLanguage(request)
 
@@ -94,6 +102,7 @@ export async function POST(request: Request) {
     '',
     `Nombre: ${name}`,
     `Email: ${email}`,
+    `Teléfono: ${phone || '—'}`,
     `Empresa: ${company || '—'}`,
     `Perfil: ${PROFILE_LABEL[profile]}`,
     `Asunto: ${SUBJECT_LABEL[subject]}`,
@@ -130,6 +139,7 @@ export async function POST(request: Request) {
     await saveToCms('contact-messages', {
       name,
       email,
+      phone: phone || undefined,
       company: company || undefined,
       profile,
       subject,
@@ -148,6 +158,7 @@ export async function POST(request: Request) {
     console.error('[contacto] NO SE PUDO ENTREGAR POR NINGUNA VIA, mensaje completo para no perderlo:', {
       name,
       email,
+      phone,
       company,
       profile,
       subject,

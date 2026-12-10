@@ -228,6 +228,8 @@ const it: Dictionary = {
     name: 'Nome',
     email: 'Email',
     company: 'Azienda (facoltativo)',
+    phone: 'Telefono',
+    phoneOptional: 'Telefono (facoltativo)',
     subject: 'Oggetto',
     message: 'Messaggio',
     messagePlaceholder: 'Descrivi la tua richiesta nel modo più dettagliato possibile…',
@@ -253,6 +255,7 @@ const it: Dictionary = {
     errors: {
       name: 'Dicci come ti chiami.',
       email: 'Serve un’email valida.',
+      phone: 'Lasciaci un numero di telefono valido per poterti chiamare.',
       profile: 'Dicci da dove ci scrivi.',
       subject: 'Scegli un oggetto.',
       message: 'Raccontaci qualcosa in più (almeno 10 caratteri).',
@@ -479,7 +482,6 @@ const it: Dictionary = {
 
   contactChannels: {
     eyebrow: 'Contatto diretto',
-    callLabel: 'Chiama il {phone}',
     sales: {
       title: 'Richiesta commerciale',
       description: 'Prezzi, catalogo e disponibilità per il tuo progetto.',

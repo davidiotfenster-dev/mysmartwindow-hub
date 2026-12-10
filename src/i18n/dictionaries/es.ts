@@ -227,6 +227,9 @@ const es = {
     name: 'Nombre',
     email: 'Email',
     company: 'Empresa (opcional)',
+    /** El teléfono es obligatorio en Soporte técnico (para poder llamar por una incidencia) y opcional en el resto. */
+    phone: 'Teléfono',
+    phoneOptional: 'Teléfono (opcional)',
     subject: 'Asunto',
     message: 'Mensaje',
     messagePlaceholder: 'Describe tu consulta con el mayor detalle posible…',
@@ -252,6 +255,7 @@ const es = {
     errors: {
       name: 'Dinos cómo te llamas.',
       email: 'Necesitamos un email válido.',
+      phone: 'Déjanos un teléfono válido para poder llamarte.',
       profile: 'Dinos desde dónde nos escribes.',
       subject: 'Elige un asunto.',
       message: 'Cuéntanos un poco más (mínimo 10 caracteres).',
@@ -480,8 +484,6 @@ const es = {
 
   contactChannels: {
     eyebrow: 'Contacto directo',
-    /** Texto para lectores de pantalla del botón con el teléfono. */
-    callLabel: 'Llamar al {phone}',
     sales: {
       title: 'Consulta comercial',
       description: 'Precios, catálogo y disponibilidad para tu proyecto.',
