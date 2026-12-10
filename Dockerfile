@@ -61,6 +61,11 @@ COPY --from=builder /app/public ./public
 COPY --from=builder --chown=nextjs:nodejs /app/.next/standalone ./
 COPY --from=builder --chown=nextjs:nodejs /app/.next/static ./.next/static
 
+# Carpeta de las imagenes ya reescaladas. Se crea aqui, con su dueno, para que
+# el volumen de docker-compose.yml (next-image-cache) nazca con permisos de
+# escritura para `nextjs`: un volumen nuevo hereda los de la carpeta que tapa.
+RUN mkdir -p .next/cache/images && chown -R nextjs:nodejs .next/cache
+
 USER nextjs
 EXPOSE 3000
 

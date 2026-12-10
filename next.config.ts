@@ -36,6 +36,12 @@ const nextConfig: NextConfig = {
     // estos formatos, que pesan la mitad que un JPEG: quien sube no tiene que
     // acordarse de optimizar nada.
     formats: ['image/avif', 'image/webp'],
+    // Cuánto vale una imagen ya reescalada, en segundos (31 días). Por defecto
+    // es 1 minuto para las de `public/`: pasado ese minuto el navegador volvía
+    // a pedirlas y el servidor a recodificarlas, que en AVIF cuesta 1-2 s por
+    // imagen. Las del CMS no dependen de esto (su URL lleva un hash). Si se
+    // sustituye una foto de `public/` y tiene que verse ya, cámbiale el nombre.
+    minimumCacheTTL: 2678400,
     remotePatterns: [
       { protocol: 'https', hostname: 'i.ytimg.com' },
       { protocol: 'https', hostname: 'i1.ytimg.com' },
