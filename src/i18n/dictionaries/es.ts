@@ -1,8 +1,8 @@
 const es = {
   meta: {
-    title: 'MySmartWindow — Centro de recursos | IoT Fenster',
+    title: 'IoT Fenster — Domótica para ventanas, persianas y cerramientos',
     description:
-      'Manuales, videotutoriales y tarjetas paso a paso para sacar el máximo partido a tu Connect y a la app MySmartWindow.',
+      'Ingeniería electrónica e IoT para fabricantes de cerramientos. Controla persianas, ventanas y toldos con Connect y la app MySmartWindow.',
   },
 
   nav: {

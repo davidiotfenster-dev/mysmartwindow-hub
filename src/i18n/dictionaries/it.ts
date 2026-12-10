@@ -2,9 +2,9 @@ import type { Dictionary } from './es'
 
 const it: Dictionary = {
   meta: {
-    title: 'MySmartWindow — Centro risorse | IoT Fenster',
+    title: 'IoT Fenster — Domotica per finestre, tapparelle e serramenti',
     description:
-      'Manuali, videotutorial e schede passo passo per sfruttare al massimo il tuo Connect e l’app MySmartWindow.',
+      'Ingegneria elettronica e IoT per i produttori di serramenti. Controlla tapparelle, finestre e tende da sole con Connect e l’app MySmartWindow.',
   },
 
   nav: {
