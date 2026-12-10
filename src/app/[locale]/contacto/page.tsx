@@ -71,9 +71,9 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
 
       <div className="container-page py-14 sm:py-20">
         <div className="grid gap-12 lg:grid-cols-[1.25fr_0.75fr] lg:gap-16">
-          <div className="relative overflow-hidden rounded-3xl border border-brand-500/35 bg-bg-elevated/60 p-6 sm:p-9">
+          <div className="relative overflow-hidden rounded-3xl border border-brand-500/50 bg-gradient-to-b from-brand-500/12 to-bg-elevated/60 to-35% p-6 shadow-[0_40px_90px_-50px_rgb(0_151_178/0.8)] sm:p-9">
             <span
-              className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-brand-300 via-brand-500 to-signal-600"
+              className="absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-brand-300 via-brand-500 to-signal-600"
               aria-hidden="true"
             />
             <span
@@ -93,16 +93,16 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
                 key={key}
                 className={
                   key === 'sales'
-                    ? 'relative overflow-hidden rounded-3xl border border-brand-500/25 bg-brand-500/6 p-7'
-                    : 'relative overflow-hidden rounded-3xl border border-amber-500/25 bg-amber-500/8 p-7'
+                    ? 'relative overflow-hidden rounded-3xl border border-brand-500/50 border-t-4 border-t-brand-500 bg-gradient-to-br from-brand-500/20 to-brand-500/5 p-7 shadow-[0_26px_60px_-36px_rgb(0_151_178/0.8)]'
+                    : 'relative overflow-hidden rounded-3xl border border-amber-500/50 border-t-4 border-t-amber-500 bg-gradient-to-br from-amber-500/20 to-amber-500/5 p-7 shadow-[0_26px_60px_-36px_rgb(245_158_11/0.7)]'
                 }
               >
                 <h2 className="flex items-center gap-2.5 font-display text-lg font-bold">
                   <span
                     className={
                       key === 'sales'
-                        ? 'grid h-9 w-9 shrink-0 place-items-center rounded-full bg-brand-500 text-white'
-                        : 'grid h-9 w-9 shrink-0 place-items-center rounded-full bg-amber-500 text-white'
+                        ? 'grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-gradient-to-br from-brand-400 to-brand-700 text-white shadow-lg shadow-brand-500/40'
+                        : 'grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-gradient-to-br from-amber-400 to-amber-600 text-white shadow-lg shadow-amber-500/40'
                     }
                   >
                     <Icon className="h-4.5 w-4.5" strokeWidth={2.2} />
@@ -140,7 +140,7 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
               </div>
             ))}
 
-            <div className="relative overflow-hidden rounded-3xl border border-signal-600/35 bg-bg-elevated/60 p-7">
+            <div className="relative overflow-hidden rounded-3xl border border-signal-600/50 border-t-4 border-t-signal-600 bg-gradient-to-br from-signal-600/15 to-bg-elevated/60 p-7">
               <LogoMark className="pointer-events-none absolute -right-5 -top-3 h-24 w-24 text-brand-500/8" />
               <h2 className="relative font-display text-xl font-bold">IoT Fenster</h2>
               <p className="relative mt-3 text-[0.88rem] leading-relaxed text-fg-muted">
@@ -157,7 +157,7 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
               </a>
             </div>
 
-            <div className="rounded-3xl border border-[#14b8a6]/40 bg-bg-elevated/60 p-7">
+            <div className="rounded-3xl border border-[#14b8a6]/50 border-t-4 border-t-[#14b8a6] bg-gradient-to-br from-[#14b8a6]/15 to-bg-elevated/60 p-7">
               <h2 className="font-display text-lg font-bold">{dict.footer.social}</h2>
               <div className="mt-4 flex gap-2">
                 <a
@@ -165,7 +165,7 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="LinkedIn"
-                  className="grid h-11 w-11 place-items-center rounded-full border border-line text-fg-muted transition-all hover:-translate-y-0.5 hover:border-brand-500 hover:text-brand-500"
+                  className="grid h-11 w-11 place-items-center rounded-2xl bg-gradient-to-br from-signal-400 to-[#0d9488] text-white shadow-lg shadow-[#14b8a6]/30 transition-transform hover:-translate-y-1"
                 >
                   <Linkedin className="h-4 w-4" />
                 </a>
@@ -174,7 +174,7 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="YouTube"
-                  className="grid h-11 w-11 place-items-center rounded-full border border-line text-fg-muted transition-all hover:-translate-y-0.5 hover:border-brand-500 hover:text-brand-500"
+                  className="grid h-11 w-11 place-items-center rounded-2xl bg-gradient-to-br from-signal-400 to-[#0d9488] text-white shadow-lg shadow-[#14b8a6]/30 transition-transform hover:-translate-y-1"
                 >
                   <Youtube className="h-4 w-4" />
                 </a>

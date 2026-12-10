@@ -1,9 +1,11 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import { ArrowUpRight, Check } from 'lucide-react'
+import { ArrowUpRight, BookOpen, Check, IdCard, PlayCircle } from 'lucide-react'
 
 import { JsonLd } from '@/components/seo/JsonLd'
+import { ColorIcon, CtaBand, toneText } from '@/components/ui/lively'
+import { cn } from '@/lib/utils'
 import { LogoMark } from '@/components/brand/Logo'
 import { Badge, ButtonLink, Section, SectionHeading } from '@/components/ui/primitives'
 import { DeviceGallery } from '@/components/devices/DeviceGallery'
@@ -189,13 +191,15 @@ export default async function DevicePage({
               </p>
 
               {device.features.length > 0 && (
-                <ul className="mt-6 flex flex-wrap gap-x-5 gap-y-2.5">
+                <ul className="mt-6 flex flex-wrap gap-2.5">
                   {device.features.map((feature) => (
                     <li
                       key={feature.es}
-                      className="inline-flex items-center gap-2 text-[0.88rem] text-fg-muted"
+                      className="inline-flex items-center gap-2 rounded-full border border-brand-500/40 bg-brand-500/10 py-1.5 pl-1.5 pr-4 text-[0.86rem] font-medium text-fg"
                     >
-                      <Check className="h-3.5 w-3.5 shrink-0 text-brand-500" strokeWidth={3} />
+                      <span className="grid h-6 w-6 place-items-center rounded-full bg-gradient-to-br from-brand-400 to-brand-700 text-white">
+                        <Check className="h-3.5 w-3.5" strokeWidth={3} />
+                      </span>
                       {feature[locale]}
                     </li>
                   ))}
@@ -222,7 +226,11 @@ export default async function DevicePage({
               />
 
               {/* Resumen de material disponible */}
-              <div className="relative overflow-hidden rounded-3xl border border-brand-500/35 border-t-4 border-t-brand-500 bg-bg-elevated/60 p-7">
+              <div className="relative overflow-hidden rounded-3xl border border-brand-500/45 bg-gradient-to-br from-brand-500/18 via-bg-elevated/70 to-signal-600/12 p-7 shadow-[0_30px_70px_-40px_rgb(0_151_178/0.7)]">
+                <span
+                  className="absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-brand-300 via-brand-500 to-signal-600"
+                  aria-hidden="true"
+                />
                 {!device.photo && (
                   <LogoMark className="pointer-events-none absolute -right-6 -top-4 h-28 w-28 text-brand-500/6" />
                 )}
@@ -231,11 +239,14 @@ export default async function DevicePage({
                 </p>
                 <dl className="relative mt-5 space-y-3.5">
                   {(['manual', 'video', 'tarjeta'] as const).map((type) => (
-                    <div key={type} className="flex items-baseline justify-between gap-4">
-                      <dt className="text-[0.9rem] text-fg-muted">
+                    <div key={type} className="group flex items-center justify-between gap-4">
+                      <dt className="flex items-center gap-3 text-[0.92rem] font-medium text-fg">
+                        <ColorIcon tone={TYPE_LOOK[type].tone} className="h-9 w-9 rounded-xl">
+                          {TYPE_LOOK[type].icon}
+                        </ColorIcon>
                         {resourceTypeMeta[type].label[locale]}
                       </dt>
-                      <dd className="font-display text-2xl font-bold text-brand-500">
+                      <dd className={cn('font-display text-3xl font-bold', toneText(TYPE_LOOK[type].tone))}>
                         {byType[type].length}
                       </dd>
                     </div>
@@ -370,6 +381,20 @@ export default async function DevicePage({
           ))}
         </div>
       </Section>
+
+      <CtaBand
+        title={dict.engineering.ctaTitle}
+        text={dict.engineering.ctaText}
+        href={routes.contacto(locale)}
+        label={dict.engineering.ctaButton}
+      />
     </>
   )
 }
+
+/** Icono y color de cada tipo de recurso en el resumen de la ficha. */
+const TYPE_LOOK = {
+  manual: { tone: 'brand', icon: <BookOpen className="h-4.5 w-4.5" strokeWidth={2} /> },
+  video: { tone: 'signal', icon: <PlayCircle className="h-4.5 w-4.5" strokeWidth={2} /> },
+  tarjeta: { tone: 'copper', icon: <IdCard className="h-4.5 w-4.5" strokeWidth={2} /> },
+} as const

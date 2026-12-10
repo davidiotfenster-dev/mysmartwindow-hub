@@ -14,6 +14,7 @@ import { ArrowRight, PlayCircle, AlertTriangle, Lock } from 'lucide-react'
 import { useCallback, useEffect, useRef, useState } from 'react'
 
 import { ChristmasWindowScene } from '@/components/sections/ChristmasWindowScene'
+import { ChristmasBaubles } from '@/components/sections/ChristmasBaubles'
 import { ButtonLink } from '@/components/ui/primitives'
 import { ChevronRain, Counter, Magnetic, Snowfall } from '@/components/ui/motion'
 import { routes } from '@/lib/navigation'
@@ -70,6 +71,9 @@ export function Hero({
         {/* Solo en Navidad: se pone y se quita solo */}
         <Snowfall />
       </div>
+
+      {/* Solo en Navidad: bolas colgando del menú */}
+      <ChristmasBaubles />
 
       <div className="container-page">
         <div className="grid grid-cols-[minmax(0,1fr)] items-center gap-14 lg:grid-cols-[1.05fr_0.95fr] lg:gap-10 xl:gap-16">
