@@ -1,6 +1,24 @@
 'use client'
 
+import { useReducedMotion } from 'framer-motion'
+import { useCallback, useEffect, useRef, useState, type CSSProperties } from 'react'
+
 import { Snowfall } from '@/components/ui/motion'
+
+/** Sitios del cristal donde se estampa la bola: lejos de la cruceta y de la persiana abierta. */
+const SPLATS: [number, number][] = [
+  [112, 148],
+  [292, 142],
+  [128, 126],
+  [276, 152],
+]
+/** La primera bola a los 5-8 s y las siguientes cada 10-17 s. */
+const FIRST_THROW_MS: [number, number] = [5_000, 8_000]
+const NEXT_THROW_MS: [number, number] = [10_000, 17_000]
+/** Pinchando al muñeco no se pueden encadenar bolas más rápido que esto. */
+const MIN_BETWEEN_THROWS_MS = 900
+
+const between = ([min, max]: [number, number]) => min + Math.random() * (max - min)
 
 /**
  * Lo que se ve por la ventana del mockup de la portada en Navidad: un paisaje
@@ -16,8 +34,46 @@ import { Snowfall } from '@/components/ui/motion'
  * muñeco y el abeto con luces van en el cuadrante de abajo a la izquierda y la
  * luna arriba a la izquierda: se ven en todos los tamaños. El abeto pequeño de
  * la derecha solo asoma en escritorio.
+ *
+ * El muñeco no está quieto: cada pocos segundos saluda con el brazo y se levanta
+ * la chistera, y de vez en cuando (o al pincharle) tira una bola de nieve que
+ * se estampa contra el cristal y resbala. Los movimientos están en globals.css
+ * (clases xmas-*); los puntos de giro van en unidades del dibujo. Con
+ * "movimiento reducido" no tira bolas ni se mueve.
  */
 export function ChristmasWindowScene() {
+  const reduced = useReducedMotion()
+  /** La bola en vuelo: cada una lleva su id para que las animaciones arranquen de cero. */
+  const [shot, setShot] = useState<{ id: number; x: number; y: number } | null>(null)
+  const lastThrow = useRef(0)
+  const lastSpot = useRef(-1)
+
+  const throwBall = useCallback(() => {
+    const now = Date.now()
+    if (now - lastThrow.current < MIN_BETWEEN_THROWS_MS) return
+    lastThrow.current = now
+    // Nunca dos seguidas en el mismo sitio
+    let spot = Math.floor(Math.random() * SPLATS.length)
+    if (spot === lastSpot.current) spot = (spot + 1) % SPLATS.length
+    lastSpot.current = spot
+    const [x, y] = SPLATS[spot]
+    setShot({ id: now, x, y })
+  }, [])
+
+  useEffect(() => {
+    if (reduced) return
+    let timer: ReturnType<typeof setTimeout>
+    function schedule(delay: number) {
+      timer = setTimeout(() => {
+        // Con la pestaña oculta nadie lo ve: se espera al siguiente turno
+        if (!document.hidden) throwBall()
+        schedule(between(NEXT_THROW_MS))
+      }, delay)
+    }
+    schedule(between(FIRST_THROW_MS))
+    return () => clearTimeout(timer)
+  }, [reduced, throwBall])
+
   return (
     <div className="absolute inset-0" aria-hidden="true">
       <svg
@@ -103,12 +159,24 @@ export function ChristmasWindowScene() {
           />
         </g>
 
-        {/* muñeco de nieve */}
+        {/* muñeco de nieve: se le puede pinchar para que tire una bola */}
         <g transform="translate(-22 0)">
           <ellipse cx="122" cy="372" rx="40" ry="6" fill="#9fc3d1" opacity=".5" />
+          {/* Todo el muñeco da un brinco al lanzar; la clave lo reinicia en cada bola */}
+          <g
+            key={shot?.id ?? 0}
+            className={shot ? 'xmas-brinco' : undefined}
+            onClick={reduced ? undefined : throwBall}
+            style={reduced ? undefined : { cursor: 'pointer' }}
+          >
           <g fill="none" stroke="#6b4a2f" strokeWidth="3" strokeLinecap="round">
             <path d="M98 290 L70 272 M70 272 L64 263 M70 272 L61 275" />
-            <path d="M138 288 L166 262 M166 262 L168 251 M166 262 L176 260" />
+            {/* brazo derecho: por fuera el lanzamiento, por dentro el saludo de cada rato */}
+            <g className={shot ? 'xmas-lanzar' : undefined} style={{ transformOrigin: '138px 288px' }}>
+              <g className="xmas-saludo" style={{ transformOrigin: '138px 288px' }}>
+                <path d="M138 288 L166 262 M166 262 L168 251 M166 262 L176 260" />
+              </g>
+            </g>
           </g>
           <g fill="url(#xmas-bola)" stroke="#b7cfda" strokeWidth="1.2">
             <circle cx="118" cy="338" r="34" />
@@ -133,13 +201,41 @@ export function ChristmasWindowScene() {
             <circle cx="116" cy="307" r="2.4" />
             <circle cx="117" cy="326" r="2.6" />
           </g>
-          {/* chistera */}
-          <g transform="rotate(-8 118 241)">
-            <rect x="106" y="216" width="24" height="25" rx="2" fill="#1d2a34" />
-            <rect x="106" y="232" width="24" height="5" fill="#d7263d" />
-            <rect x="99" y="239" width="38" height="5" rx="2.5" fill="#17222b" />
+          {/* chistera: se la levanta para saludar */}
+          <g className="xmas-sombrero" style={{ transformOrigin: '118px 241px' }}>
+            <g transform="rotate(-8 118 241)">
+              <rect x="106" y="216" width="24" height="25" rx="2" fill="#1d2a34" />
+              <rect x="106" y="232" width="24" height="5" fill="#d7263d" />
+              <rect x="99" y="239" width="38" height="5" rx="2.5" fill="#17222b" />
+            </g>
+          </g>
           </g>
         </g>
+
+        {/* bola de nieve: sale de la mano, crece hacia el cristal y se estampa */}
+        {shot && (
+          <g
+            key={shot.id}
+            pointerEvents="none"
+            style={{ '--bx': `${shot.x}px`, '--by': `${shot.y}px` } as CSSProperties}
+          >
+            <g className="xmas-plof">
+              <path
+                d="M0 -22 Q8 -14 17 -17 Q14 -6 24 0 Q14 5 18 16 Q7 13 2 23 Q-5 13 -16 17 Q-13 6 -24 1 Q-13 -5 -17 -16 Q-7 -13 0 -22 Z"
+                fill="#fff"
+              />
+              <path d="M-4 16 Q-3.5 33 0 38 Q3.5 33 4 16 Z" fill="#fff" />
+              <circle cx="0" cy="0" r="10" fill="#e3f0f6" />
+              <circle cx="28" cy="-12" r="3" fill="#fff" />
+              <circle cx="-27" cy="-15" r="2.5" fill="#fff" />
+              <circle cx="23" cy="25" r="2.5" fill="#fff" />
+              <circle cx="-21" cy="27" r="2" fill="#fff" />
+            </g>
+            <g className="xmas-bola">
+              <circle r="22" fill="url(#xmas-bola)" stroke="#b7cfda" strokeWidth="1" />
+            </g>
+          </g>
+        )}
       </svg>
 
       {/* Nieve cayendo dentro del cristal */}

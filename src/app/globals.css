@@ -601,3 +601,122 @@
     transform: translateX(9px) rotate(35deg);
   }
 }
+
+/* ==========================================================================
+   Muñeco de nieve de la ventana, solo en Navidad (ChristmasWindowScene.tsx)
+
+   Saluda con el brazo y se levanta la chistera cada 7 s, y de vez en cuando
+   tira una bola: toma impulso, da un brinco, la bola crece hacia el cristal y
+   se estampa (--bx y --by dicen dónde, en unidades del dibujo). Los px son
+   unidades del SVG, no de pantalla.
+   ========================================================================== */
+.xmas-saludo {
+  animation: xmas-saludo 7s ease-in-out infinite;
+}
+@keyframes xmas-saludo {
+  0%,
+  60%,
+  100% {
+    transform: rotate(0deg);
+  }
+  66%,
+  78%,
+  90% {
+    transform: rotate(-16deg);
+  }
+  72%,
+  84% {
+    transform: rotate(8deg);
+  }
+}
+.xmas-sombrero {
+  animation: xmas-sombrero 7s ease-in-out infinite;
+}
+@keyframes xmas-sombrero {
+  0%,
+  62%,
+  96%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  70%,
+  88% {
+    transform: translateY(-8px) rotate(-12deg);
+  }
+}
+.xmas-lanzar {
+  animation: xmas-lanzar 0.75s ease-in-out 1;
+}
+@keyframes xmas-lanzar {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  35% {
+    transform: rotate(38deg);
+  }
+  62% {
+    transform: rotate(-48deg);
+  }
+}
+.xmas-brinco {
+  animation: xmas-brinco 0.75s ease-out 1;
+}
+@keyframes xmas-brinco {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  35% {
+    transform: translateY(3px);
+  }
+  62% {
+    transform: translateY(-7px);
+  }
+}
+/* Sale de la mano en el momento de soltar (0,42 s) y llega al cristal */
+.xmas-bola {
+  animation: xmas-bola 0.42s cubic-bezier(0.45, 0, 0.9, 0.55) 0.42s both;
+}
+@keyframes xmas-bola {
+  0% {
+    transform: translate(118px, 250px) scale(0.2);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  92% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(var(--bx), var(--by)) scale(1);
+    opacity: 0;
+  }
+}
+/* La mancha aparece al llegar la bola, resbala un poco y se deshace */
+.xmas-plof {
+  animation: xmas-plof 3.2s ease-out 0.82s both;
+}
+@keyframes xmas-plof {
+  0% {
+    transform: translate(var(--bx), var(--by)) scale(0.3);
+    opacity: 0;
+  }
+  4% {
+    transform: translate(var(--bx), var(--by)) scale(1.12);
+    opacity: 0.95;
+  }
+  9% {
+    transform: translate(var(--bx), var(--by)) scale(1);
+    opacity: 0.95;
+  }
+  65% {
+    transform: translate(var(--bx), calc(var(--by) + 12px)) scale(1, 1.06);
+    opacity: 0.85;
+  }
+  100% {
+    transform: translate(var(--bx), calc(var(--by) + 26px)) scale(1, 1.14);
+    opacity: 0;
+  }
+}
