@@ -1,5 +1,7 @@
 import { locales, type Locale } from '@/i18n/config'
 
+import { noteCmsUnavailable } from './cms-recovery'
+
 /**
  * Cliente minimo para leer contenido de Strapi.
  *
@@ -75,6 +77,11 @@ async function requestWithRetry(
     })
     if (!res.ok) {
       console.warn(`[cms] ${path} -> HTTP ${res.status}`)
+      // Leer el cuerpo igualmente: una respuesta sin consumir deja la conexión a medias
+      await res.arrayBuffer().catch(() => undefined)
+      // Un 5xx es el CMS caído o arrancando; un 4xx es un fallo de esa ruta
+      // concreta y vigilar no lo arreglaría.
+      if (res.status >= 500) noteCmsUnavailable()
       return null
     }
     const text = await res.text()
@@ -89,6 +96,7 @@ async function requestWithRetry(
     }
   } catch (err) {
     console.warn(`[cms] no se pudo contactar con Strapi en ${path}:`, (err as Error).message)
+    noteCmsUnavailable()
     return null
   }
 }

@@ -78,8 +78,13 @@ services:
       # una y otra vez y gastar la cuota de la API de YouTube. La usa el aviso
       # (webhook) "Limpiarcache" del CMS, que va por dentro: http://web:3000.
       REVALIDATE_SECRET: ${REVALIDATE_SECRET:-}
+    # Arranca cuando el CMS ya responde a su chequeo de salud (el HEALTHCHECK de
+    # cms/Dockerfile), no solo cuando su contenedor existe. Si la web arrancaba
+    # antes, las primeras paginas salian con los datos de respaldo y se
+    # quedaban asi una hora en cache (la portada con noticias viejas).
     depends_on:
-      - cms
+      cms:
+        condition: service_healthy
     # Solo escucha en la propia maquina: desde fuera se entra unicamente por
     # Caddy (HTTPS y redirecciones), que le habla por la red interna
     # (web:3000). Desde el servidor sigue funcionando http://127.0.0.1:3000.
