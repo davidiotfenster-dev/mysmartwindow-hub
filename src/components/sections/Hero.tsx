@@ -15,6 +15,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 
 import { ChristmasWindowScene } from '@/components/sections/ChristmasWindowScene'
 import { ChristmasBaubles } from '@/components/sections/ChristmasBaubles'
+import { FrostedWord, SnowCap, SnowGround } from '@/components/sections/ChristmasSnowDrift'
 import { ButtonLink } from '@/components/ui/primitives'
 import { ChevronRain, Counter, Magnetic, Snowfall } from '@/components/ui/motion'
 import { routes } from '@/lib/navigation'
@@ -91,7 +92,10 @@ export function Hero({
 
             <h1 className="mt-6 text-[2.5rem] leading-[1.05] sm:text-6xl lg:text-[4.1rem]">
               {dict.hero.title}{' '}
-              <span className="text-gradient">{dict.hero.titleAccent}</span>{' '}
+              <span className="relative inline-block">
+                <span className="text-gradient">{dict.hero.titleAccent}</span>
+                <FrostedWord text={dict.hero.titleAccent} />
+              </span>{' '}
               {dict.hero.titleEnd}
             </h1>
 
@@ -102,6 +106,7 @@ export function Hero({
             <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
               <Magnetic>
                 <ButtonLink href={routes.recursos(locale)} size="lg" className="w-full sm:w-auto">
+                  <SnowCap shape={1} delay={2} />
                   {dict.hero.ctaPrimary}
                   <ArrowRight className="h-4 w-4" />
                 </ButtonLink>
@@ -112,6 +117,7 @@ export function Hero({
                 variant="secondary"
                 className="w-full sm:w-auto"
               >
+                <SnowCap shape={2} delay={5} />
                 <PlayCircle className="h-4.5 w-4.5" />
                 {dict.hero.ctaSecondary}
               </ButtonLink>
@@ -146,6 +152,9 @@ export function Hero({
           </motion.div>
         </div>
       </div>
+
+      {/* Solo en Navidad: suelo de nieve donde se desvanecen los copos */}
+      <SnowGround />
 
       {/* Indicador de scroll */}
       <div className="pointer-events-none absolute bottom-6 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 lg:flex">
@@ -318,6 +327,8 @@ function WindowMockup({ reduced, dict, onExplode }: { reduced: boolean; dict: Di
   return (
     <>
       <div className="relative aspect-[4/5] w-full sm:aspect-[5/5]">
+        {/* Solo en Navidad: nieve posada sobre el cajón de la persiana */}
+        <SnowCap shape={0} delay={1} className="bottom-auto left-10 top-0 h-3 w-[calc(100%-5rem)] -translate-y-[72%] sm:left-16 sm:w-[calc(100%-8rem)]" />
         {/* Ventana */}
       <div className="absolute inset-x-4 top-0 bottom-16 overflow-hidden rounded-[2rem] border border-line bg-gradient-to-b from-signal-500/18 via-brand-500/8 to-transparent shadow-[0_40px_90px_-40px_rgb(0_151_178/0.6)] sm:inset-x-8">
         {/* Cielo */}
