@@ -24,6 +24,27 @@ export interface SiteSettings {
   socialLinks: { label: string; url: string }[]
   seo: SiteSeo
   newsletterPrompt: NewsletterPromptSettings
+  footerNotice: FooterNoticeSettings
+}
+
+/**
+ * Aviso discreto en el pie (cierres por vacaciones, horarios especiales). Sin
+ * texto en un idioma, ese idioma no lo muestra. Las fechas son 'AAAA-MM-DD' y
+ * se comparan en el navegador: las páginas se sirven de caché.
+ */
+export interface FooterNoticeSettings {
+  title: Record<Locale, string>
+  text: Record<Locale, string>
+  /** Primer día en que se ve; vacío = desde ya. */
+  from?: string
+  /** Último día en que se ve; vacío = sin fin. */
+  until?: string
+}
+
+const DATE_RE = /^\d{4}-\d{2}-\d{2}$/
+
+function dateOrUndefined(value: unknown): string | undefined {
+  return typeof value === 'string' && DATE_RE.test(value) ? value : undefined
 }
 
 /**
@@ -105,6 +126,7 @@ const FALLBACK: SiteSettings = {
     points: EMPTY_TEXT,
     button: EMPTY_TEXT,
   },
+  footerNotice: { title: EMPTY_TEXT, text: EMPTY_TEXT },
 }
 
 export const getSiteSettings = cache(async (): Promise<SiteSettings> => {
@@ -148,6 +170,12 @@ export const getSiteSettings = cache(async (): Promise<SiteSettings> => {
       text: ownLocalized(byLocale, 'newsletterPromptText'),
       points: ownLocalized(byLocale, 'newsletterPromptPoints'),
       button: ownLocalized(byLocale, 'newsletterPromptButton'),
+    },
+    footerNotice: {
+      title: ownLocalized(byLocale, 'footerNoticeTitle'),
+      text: ownLocalized(byLocale, 'footerNoticeText'),
+      from: dateOrUndefined(base.footerNoticeFrom),
+      until: dateOrUndefined(base.footerNoticeUntil),
     },
   }
 })

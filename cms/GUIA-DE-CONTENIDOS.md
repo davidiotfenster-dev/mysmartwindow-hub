@@ -267,6 +267,30 @@ público (`salesEmail` / `supportEmail`). Así se puede enseñar `info@` en la w
 y recibir los avisos en otro buzón. Un cambio aquí vale para el siguiente
 mensaje, sin esperar ni desplegar nada.
 
+### Aviso en el pie de la web (vacaciones, cierres)
+
+Una franja discreta al final de todas las páginas, en el pie, para avisar de
+un cierre por vacaciones o de un horario especial. No salta ni tapa nada: lo
+ve quien baja hasta abajo.
+
+| Campo | Para qué sirve |
+| --- | --- |
+| `footerNoticeTitle` | La parte en negrita, corta. Ej.: «Horario especial de Navidad». Traducible. |
+| `footerNoticeText` | El aviso en sí. Ej.: «Cerrado por vacaciones del 21 de diciembre al 3 de enero (ambos inclusive). Volvemos el lunes 4 de enero…». Traducible. |
+| `footerNoticeFrom` | Opcional. Primer día en que se ve. Vacío = desde ya. |
+| `footerNoticeUntil` | Opcional. Último día en que se ve; al día siguiente desaparece solo. Vacío = hasta que se borre el texto. |
+
+- **Sin texto no hay aviso**: para quitarlo a mano basta con vaciar
+  `footerNoticeText`.
+- **Hay que rellenarlo en los tres idiomas** (selector de idioma arriba a la
+  derecha de la ficha). Un idioma sin texto se queda sin aviso; nunca se
+  muestra el español en la versión inglesa o italiana.
+- Las fechas valen para los tres idiomas. Se comprueban en el navegador de
+  quien visita, así que el aviso aparece y desaparece justo el día marcado
+  aunque la página venga de caché.
+- Un cambio en el texto o en las fechas tarda **hasta una hora** en llegar a
+  la web (la caché de las páginas).
+
 ---
 
 ## Mensajes de contacto y altas de la newsletter
