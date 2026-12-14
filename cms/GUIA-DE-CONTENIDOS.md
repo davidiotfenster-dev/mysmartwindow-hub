@@ -241,6 +241,16 @@ Es un tipo **único** (no hay una lista, hay una sola ficha): datos globales
 como la descripción de la organización y el SEO por defecto de toda la web.
 La mayoría de las veces no hace falta tocarlo.
 
+> **Los campos del candado se editan en inglés.** Algunos campos son comunes
+> a los tres idiomas y llevan un candado junto al nombre: los correos, el
+> teléfono, el WhatsApp, las fechas del aviso del pie… En la versión española
+> e italiana salen **bloqueados** (grises, no dejan escribir), porque el
+> idioma principal del panel es el **inglés**. Para cambiarlos, elige
+> **English (en)** en el selector de idioma (arriba a la derecha), cámbialos
+> ahí y pulsa **Save**: se copian solos al español y al italiano. Los campos
+> con el icono del globo, en cambio, son traducibles y se rellenan y guardan
+> idioma por idioma.
+
 Aquí también se configura el contacto de la web:
 
 | Campo | Para qué sirve |
@@ -277,17 +287,24 @@ ve quien baja hasta abajo.
 | --- | --- |
 | `footerNoticeTitle` | La parte en negrita, corta. Ej.: «Horario especial de Navidad». Traducible. |
 | `footerNoticeText` | El aviso en sí. Ej.: «Cerrado por vacaciones del 21 de diciembre al 3 de enero (ambos inclusive). Volvemos el lunes 4 de enero…». Traducible. |
-| `footerNoticeFrom` | Opcional. Primer día en que se ve. Vacío = desde ya. |
-| `footerNoticeUntil` | Opcional. Último día en que se ve; al día siguiente desaparece solo. Vacío = hasta que se borre el texto. |
+| `footerNoticeFrom` | Opcional. Primer día en que se ve. Vacío = desde ya. Se pone en la versión inglesa. |
+| `footerNoticeUntil` | Opcional. Último día en que se ve; al día siguiente desaparece solo. Vacío = hasta que se borre el texto. Se pone en la versión inglesa. |
 
 - **Sin texto no hay aviso**: para quitarlo a mano basta con vaciar
   `footerNoticeText`.
 - **Hay que rellenarlo en los tres idiomas** (selector de idioma arriba a la
   derecha de la ficha). Un idioma sin texto se queda sin aviso; nunca se
   muestra el español en la versión inglesa o italiana.
-- Las fechas valen para los tres idiomas. Se comprueban en el navegador de
-  quien visita, así que el aviso aparece y desaparece justo el día marcado
-  aunque la página venga de caché.
+- **Las fechas se ponen en la versión inglesa** (English (en) en el selector
+  de idioma): en español e italiano salen bloqueadas. Valen para los tres
+  idiomas, así que basta con ponerlas una vez. El calendario las muestra en
+  formato inglés, mes/día/año (el 3 de enero sale como `01/03/2027`): elige
+  el día pinchando en el calendario en vez de teclearlo.
+- Las fechas se comprueban en el navegador de quien visita, así que el aviso
+  aparece y desaparece justo el día marcado aunque la página venga de caché.
+- Orden cómodo: primero la versión inglesa (texto, título y fechas) y
+  **Save**; luego español e italiano (texto y título) y **Save** en cada uno.
+  Guarda antes de cambiar de idioma, o se pierde lo escrito.
 - Un cambio en el texto o en las fechas tarda **hasta una hora** en llegar a
   la web (la caché de las páginas).
 
@@ -395,7 +412,9 @@ el cambio salga a la web; guardarlo solo no basta.
   avisar a quien mantiene el sitio — el sitio dejaría de ver el contenido
   hasta que se actualice el token en el servidor.
 - **Settings → Internationalization**: los tres idiomas ya están configurados
-  (español por defecto). No añadas ni quites idiomas sin coordinarlo — el
+  (en el panel el idioma por defecto es el inglés, aunque la web abre en
+  español). No cambies el idioma por defecto ni añadas o quites idiomas sin
+  coordinarlo — el
   sitio solo sabe mostrar ES/EN/IT.
 - **El campo `slug`** de cualquier tipo: es el identificador que forma parte
   de la URL pública. Cambiarlo rompe el enlace que ya esté compartido o
