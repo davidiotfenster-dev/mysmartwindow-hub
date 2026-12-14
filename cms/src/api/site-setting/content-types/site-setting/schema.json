@@ -5,7 +5,7 @@
     "singularName": "site-setting",
     "pluralName": "site-settings",
     "displayName": "Ajustes del sitio",
-    "description": "Datos globales: contacto, redes, SEO por defecto y el aviso de la newsletter."
+    "description": "Datos globales: contacto, redes, SEO por defecto, el aviso de la newsletter y el aviso del pie (vacaciones, cierres)."
   },
   "options": { "draftAndPublish": false },
   "pluginOptions": { "i18n": { "localized": true } },
@@ -104,6 +104,22 @@
     "newsletterPromptButton": {
       "type": "string",
       "pluginOptions": { "i18n": { "localized": true } }
+    },
+    "footerNoticeTitle": {
+      "type": "string",
+      "pluginOptions": { "i18n": { "localized": true } }
+    },
+    "footerNoticeText": {
+      "type": "text",
+      "pluginOptions": { "i18n": { "localized": true } }
+    },
+    "footerNoticeFrom": {
+      "type": "date",
+      "pluginOptions": { "i18n": { "localized": false } }
+    },
+    "footerNoticeUntil": {
+      "type": "date",
+      "pluginOptions": { "i18n": { "localized": false } }
     }
   }
 }

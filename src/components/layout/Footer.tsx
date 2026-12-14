@@ -3,10 +3,11 @@ import { Linkedin, Youtube, ExternalLink } from 'lucide-react'
 
 import { Logo } from '@/components/brand/Logo'
 import { CookiePreferencesLink } from './CookiePreferencesLink'
+import { FooterNotice } from './FooterNotice'
 import { NewsletterForm } from './NewsletterForm'
 import { SlatDivider } from '@/components/ui/primitives'
 import { EXTERNAL, mainNav, routes } from '@/lib/navigation'
-import { countByCategory, getCategories } from '@/lib/content'
+import { countByCategory, getCategories, getSiteSettings } from '@/lib/content'
 import type { Dictionary } from '@/i18n'
 import type { Locale } from '@/i18n/config'
 
@@ -52,7 +53,13 @@ function EuropeFlagIcon({ className }: { className?: string }) {
 
 export async function Footer({ locale, dict }: { locale: Locale; dict: Dictionary }) {
   const nav = mainNav(locale, dict)
-  const [allCategories, counts] = await Promise.all([getCategories(), countByCategory()])
+  const [allCategories, counts, settings] = await Promise.all([
+    getCategories(),
+    countByCategory(),
+    getSiteSettings(),
+  ])
+  // Aviso de vacaciones o cierre, desde "Ajustes del sitio" del CMS
+  const notice = settings.footerNotice
   // Los vídeos viven en su sección: una categoría que solo los tenía queda vacía en Recursos.
   const categories = allCategories.filter(
     (c) => (counts[c.id]?.manual ?? 0) + (counts[c.id]?.tarjeta ?? 0) > 0
@@ -153,6 +160,15 @@ export async function Footer({ locale, dict }: { locale: Locale; dict: Dictionar
             </div>
           </div>
         </div>
+
+        {notice.text[locale] && (
+          <FooterNotice
+            title={notice.title[locale]}
+            text={notice.text[locale]}
+            from={notice.from}
+            until={notice.until}
+          />
+        )}
 
         {/* Sellos de confianza: origen, cumplimiento y nube. Banderas dibujadas
             en SVG, no emoji: en Windows los emoji de bandera muchas veces no
