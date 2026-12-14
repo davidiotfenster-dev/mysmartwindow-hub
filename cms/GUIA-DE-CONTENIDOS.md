@@ -276,7 +276,7 @@ ve quien baja hasta abajo.
 | Campo | Para qué sirve |
 | --- | --- |
 | `footerNoticeTitle` | La parte en negrita, corta. Ej.: «Horario especial de Navidad». Traducible. |
-| `footerNoticeText` | El aviso en sí. Ej.: «Cerrado por vacaciones del 21 de diciembre al 5 de enero (ambos inclusive)…». Traducible. |
+| `footerNoticeText` | El aviso en sí. Ej.: «Cerrado por vacaciones del 21 de diciembre al 3 de enero (ambos inclusive). Volvemos el lunes 4 de enero…». Traducible. |
 | `footerNoticeFrom` | Opcional. Primer día en que se ve. Vacío = desde ya. |
 | `footerNoticeUntil` | Opcional. Último día en que se ve; al día siguiente desaparece solo. Vacío = hasta que se borre el texto. |
 
